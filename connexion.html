@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="board">
+ <header>
+  <a href="index.html" class="heading">Connexion</a>
+  <div class="top-icons">
+   <a class="auth-btn" href="index.html">← Retour</a>
+   <a class="auth-btn" href="index.html">Histoire</a>
+   <a class="auth-btn primary" href="inscription.html">Créer un compte</a>
+  </div>
+ </header>
+
+ <section class="page-content">
+  <h2>Connexion</h2>
+  <form class="auth-form" id="loginPageForm">
+   <label>Adresse e-mail
+    <input type="email" name="email" placeholder="vous@exemple.fr" autocomplete="email" required>
+   </label>
+   <label>Mot de passe
+    <input type="password" name="password" placeholder="Votre mot de passe" autocomplete="current-password" required>
+   </label>
+   <button class="auth-submit" type="submit">Se connecter</button>
+   <p class="auth-message" aria-live="polite"></p>
+  </form>
+  <p class="auth-legal">Pas encore de compte ? <a href="inscription.html" style="color:#e3c17b;">Créer un compte</a>.</p>
+ </section>
+</main>
+
+<script src="script.js"></script>
+<script>
+(function () {
+  const USERS_DB_KEY = 'casino_mars_users_db_v1';
+  const CURRENT_USER_KEY = 'casino_mars_user_v1';
+
+  function getUsers() {
+    try {
+      return JSON.parse(localStorage.getItem(USERS_DB_KEY)) || [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  document.getElementById('loginPageForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+    const form = event.target;
+    const msg = form.querySelector('.auth-message');
+    const data = new FormData(form);
+
+    const email = String(data.get('email') || '').trim().toLowerCase();
+    const password = String(data.get('password') || '');
+
+    const foundUser = getUsers().find(u => u.email === email && u.password === password);
+
+    if (!foundUser) {
+      msg.style.color = '#ff9c8a';
+      msg.textContent = 'Identifiants incorrects ou compte inexistant.';
+      return;
+    }
+
+    localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(foundUser));
+    const camp = foundUser.gender === 'marsien' ? 'Martien' : 'Humain';
+    msg.style.color = '#8cf5c8';
+    msg.textContent = `Bienvenue ${foundUser.name} (${camp}) ! Redirection…`;
+
+    setTimeout(() => {
+      window.location.href = 'index.html';
+    }, 800);
+  });
+})();
+</script>
+</body>
+</html>

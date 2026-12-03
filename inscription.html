@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créer un compte</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="board">
+ <header>
+  <a href="index.html" class="heading">Inscription</a>
+  <div class="top-icons">
+   <a class="auth-btn" href="index.html">← Retour</a>
+   <a class="auth-btn" href="index.html">Histoire</a>
+   <a class="auth-btn" href="connexion.html">Connexion</a>
+  </div>
+ </header>
+
+ <section class="page-content">
+  <h2>Créer un compte</h2>
+  <form class="auth-form" id="registerPageForm">
+   <label>Nom
+    <input type="text" name="name" placeholder="Votre nom" autocomplete="name" required minlength="2">
+   </label>
+   <label>Adresse e-mail
+    <input type="email" name="email" placeholder="vous@exemple.fr" autocomplete="email" required>
+   </label>
+   <label>Mot de passe
+    <input type="password" name="password" placeholder="8 caractères minimum" autocomplete="new-password" required minlength="8">
+   </label>
+   <label>Genre
+    <select name="gender" required>
+     <option value="" selected disabled>Choisissez une option</option>
+     <option value="homme">Homme</option>
+     <option value="femme">Femme</option>
+     <option value="marsien">Marsien</option>
+    </select>
+   </label>
+   <button class="auth-submit" type="submit">Créer mon compte</button>
+   <p class="auth-message" aria-live="polite"></p>
+  </form>
+  <p class="auth-legal">Déjà inscrit ? <a href="connexion.html" style="color:#e3c17b;">Se connecter</a>.</p>
+ </section>
+</main>
+
+<script src="script.js"></script>
+<script>
+(function () {
+  const USERS_DB_KEY = 'casino_mars_users_db_v1';
+  const CURRENT_USER_KEY = 'casino_mars_user_v1';
+
+  function getUsers() {
+    try {
+      return JSON.parse(localStorage.getItem(USERS_DB_KEY)) || [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  document.getElementById('registerPageForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+    const form = event.target;
+    const msg = form.querySelector('.auth-message');
+    const data = new FormData(form);
+
+    const name = String(data.get('name') || '').trim();
+    const email = String(data.get('email') || '').trim().toLowerCase();
+    const password = String(data.get('password') || '');
+    const gender = String(data.get('gender') || '');
+
+    if (!name || !email || !password || !gender) return;
+
+    const users = getUsers();
+    if (users.some(u => u.email === email)) {
+      msg.style.color = '#ff9c8a';
+      msg.textContent = 'Cette adresse e-mail est déjà utilisée.';
+      return;
+    }
+
+    const newUser = { name, email, password, gender, balance: 1000 };
+    users.push(newUser);
+    localStorage.setItem(USERS_DB_KEY, JSON.stringify(users));
+    localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(newUser));
+
+    const camp = gender === 'marsien' ? 'Martien' : 'Humain';
+    msg.style.color = '#8cf5c8';
+    msg.textContent = `Compte créé (${camp}) ! Redirection…`;
+
+    setTimeout(() => {
+      window.location.href = 'index.html';
+    }, 800);
+  });
+})();
+</script>
+</body>
+</html>
