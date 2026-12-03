@@ -3,13 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le Musée de l'avenir</title>
+<title>Le Musée — Navigation</title>
 <link rel="stylesheet" href="style.css">
+<style>
+  /* Force 4 cartes côte à côte en haut, et 3 cartes côte à côte centrées en bas */
+  .cards {
+    position: relative;
+    z-index: 1;
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 36px;
+  }
+  .cards-row {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: stretch;
+    gap: clamp(16px, 2.5vw, 38px);
+    width: 100%;
+  }
+  .cards-row .polaroid {
+    flex: 1 1 0;
+    max-width: 235px;
+    min-width: 0;
+    margin: 0;
+    grid-column: auto !important;
+  }
+  /* Passage sur 2 colonnes uniquement sur petit écran / mobile */
+  @media (max-width: 760px) {
+    .cards-row {
+      flex-wrap: wrap !important;
+    }
+    .cards-row .polaroid {
+      flex: 0 1 calc(50% - 16px);
+      max-width: 230px;
+    }
+  }
+</style>
 </head>
 <body>
 <main class="board">
  <header>
-  <div class="heading">Que se apssera-t-il dans 20 ans</div>
+  <div class="heading">Que se passera-t-il dans 20 ans ?</div>
   <div class="top-icons">
    <a class="auth-btn" href="connexion.html">Connexion</a>
    <a class="auth-btn primary" href="inscription.html">Créer un compte</a>
@@ -17,64 +54,24 @@
  </header>
  <p class="intro">Choisissez votre prochaine destination</p>
  <svg class="string-art" viewBox="0 0 1000 650" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M120 100 L500 70 L870 110 L160 510 L500 350 L850 510 L500 70 L120 100 L850 510 L870 110 L160 510 L500 350"/>
+  <path d="M130 150 L375 150 L625 150 L870 150 L250 480 L500 480 L750 480 L130 150 M375 150 L500 480 L625 150"/>
  </svg>
  <nav class="cards" aria-label="Navigation principale">
-  <a class="polaroid" href="index.html" aria-label="Aller à l'accueil"><div class="photo"><span class="symbol">♛</span><small>WELCOME TO THE TABLE</small></div><div class="caption">Accueil</div></a>
-  <a class="polaroid" href="jeux.html" aria-label="Découvrir les jeux"><div class="photo"><span class="symbol">♠ ♥</span><small>PLACE YOUR BET</small></div><div class="caption">Les jeux</div></a>
-  <a class="polaroid" href="evenements.html" aria-label="Voir les événements"><div class="photo"><span class="symbol">♦</span><small>COMING SOON</small></div><div class="caption">Événements</div></a>
-  <a class="polaroid" href="apropos.html" aria-label="En savoir plus"><div class="photo"><span class="symbol">♣</span><small>OUR STORY</small></div><div class="caption">À propos</div></a>
-  <a class="polaroid" href="contact.html" aria-label="Contacter l'équipe"><div class="photo"><span class="symbol">✉</span><small>GET IN TOUCH</small></div><div class="caption">Contact</div></a>
-  <a class="polaroid" href="reservations.html" aria-label="Faire une réservation"><div class="photo"><span class="symbol">♢</span><small>BOOK YOUR PLACE</small></div><div class="caption">Réservations</div></a>
+  <div class="cards-row row-4">
+    <a class="polaroid" href="index.html" aria-label="Aller à l'accueil"><div class="photo"><span class="symbol">♛</span><small>WELCOME TO THE TABLE</small></div><div class="caption">Accueil</div></a>
+    <a class="polaroid" href="jeux.html" aria-label="Découvrir les jeux"><div class="photo"><span class="symbol">♠ ♥</span><small>PLACE YOUR BET</small></div><div class="caption">Les jeux</div></a>
+    <a class="polaroid" href="evenements.html" aria-label="Voir les événements"><div class="photo"><span class="symbol">♦</span><small>COMING SOON</small></div><div class="caption">Événements</div></a>
+    <a class="polaroid" href="apropos.html" aria-label="En savoir plus"><div class="photo"><span class="symbol">♣</span><small>OUR STORY</small></div><div class="caption">À propos</div></a>
+  </div>
+
+  <div class="cards-row row-3">
+    <a class="polaroid" href="contact.html" aria-label="Contacter l'équipe"><div class="photo"><span class="symbol">✉</span><small>GET IN TOUCH</small></div><div class="caption">Contact</div></a>
+    <a class="polaroid" href="reservations.html" aria-label="Faire une réservation"><div class="photo"><span class="symbol">♢</span><small>BOOK YOUR PLACE</small></div><div class="caption">Réservations</div></a>
+    <a class="polaroid" href="vip.html" aria-label="Découvrir l'espace VIP"><div class="photo"><span class="symbol">★</span><small>PRIVATE SALON</small></div><div class="caption">Salon VIP</div></a>
+  </div>
  </nav>
  <p class="note">Survolez une photo pour la mettre en évidence, puis cliquez pour ouvrir la rubrique correspondante.<br>Les noms de fichiers des pages sont modifiables dans le code.</p>
  <footer>Une expérience à découvrir · Depuis la table</footer>
 </main>
-
-<div class="auth-overlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
- <section class="auth-panel">
-  <button class="auth-close" type="button" aria-label="Fermer" id="authClose">×</button>
-  <h2 id="authTitle">Bienvenue à la table</h2>
-  <p class="sub" id="authSubtitle">Connectez-vous pour retrouver votre espace.</p>
-  <div class="auth-tabs" role="tablist" aria-label="Compte">
-   <button type="button" id="loginTab" role="tab" aria-selected="true">Connexion</button>
-   <button type="button" id="registerTab" role="tab" aria-selected="false">Créer un compte</button>
-  </div>
-  <form class="auth-form" id="loginForm">
-   <label>Adresse e-mail
-    <input type="email" name="email" placeholder="vous@exemple.fr" autocomplete="email" required>
-   </label>
-   <label>Mot de passe
-    <input type="password" name="password" placeholder="Votre mot de passe" autocomplete="current-password" required>
-   </label>
-   <button class="auth-submit" type="submit">Entrer dans le casino</button>
-   <p class="auth-message" aria-live="polite"></p>
-  </form>
-  <form class="auth-form" id="registerForm" hidden>
-   <label>Nom
-    <input type="text" name="name" placeholder="Votre nom" autocomplete="name" required minlength="2">
-   </label>
-   <label>Adresse e-mail
-    <input type="email" name="email" placeholder="vous@exemple.fr" autocomplete="email" required>
-   </label>
-   <label>Mot de passe
-    <input type="password" name="password" placeholder="8 caractères minimum" autocomplete="new-password" required minlength="8">
-   </label>
-   <label>Genre
-    <select name="gender" required>
-     <option value="" selected disabled>Choisissez une option</option>
-     <option value="homme">Homme</option>
-     <option value="femme">Femme</option>
-     <option value="marsien">Marsien</option>
-    </select>
-   </label>
-   <button class="auth-submit" type="submit">Créer mon compte</button>
-   <p class="auth-message" aria-live="polite"></p>
-  </form>
-  <p class="auth-legal">Prototype visuel : les formulaires ne créent pas encore de compte réel. Une connexion sécurisée nécessitera un serveur et une base de données.</p>
- </section>
-</div>
-
-<script src="script.js"></script>
 </body>
 </html>
