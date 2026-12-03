@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Space+Grotesk:wght@400;500;700&family=Rubik+Glitch&display=swap');
+
+:root {
+  --text-light: #f7fbff;
+  --earth-accent: #7dd3fc;
+  --earth-accent-2: #c4f1ff;
+  --mars-accent: #ff9e6d;
+  --mars-accent-2: #ffd2b8;
+  --panel-dark: rgba(7, 16, 28, 0.62);
+  --panel-warm: rgba(46, 20, 12, 0.56);
+  --border-soft: rgba(255, 255, 255, 0.18);
+  --shadow-strong: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  color: var(--text-light);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("../img/velo-mars.webp") center center / cover no-repeat;
+  z-index: -3;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+}
+
+body.theme-earth::after {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(80, 177, 255, 0.18), transparent 32%),
+    linear-gradient(135deg, rgba(10, 24, 41, 0.68), rgba(6, 12, 21, 0.5));
+}
+
+body.theme-mars::after {
+  background:
+    radial-gradient(circle at 80% 35%, rgba(255, 171, 114, 0.16), transparent 30%),
+    linear-gradient(135deg, rgba(42, 16, 10, 0.52), rgba(17, 8, 6, 0.6));
+}
+
+.topbar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 24px 40px;
+  position: relative;
+  z-index: 2;
+}
+
+.brand {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-shadow: 0 0 20px rgba(255,255,255,0.18);
+}
+
+.topbar nav {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.switch-btn {
+  text-decoration: none;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+}
+
+.switch-btn:hover,
+.switch-btn.active {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,0.18);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+}
+
+.scene {
+  min-height: calc(100vh - 96px);
+  padding: 18px 40px 42px;
+  display: grid;
+  grid-template-columns: minmax(300px, 620px) minmax(240px, 360px);
+  justify-content: space-between;
+  align-content: end;
+  align-items: end;
+  gap: 24px;
+  perspective: 1100px;
+}
+
+.panel {
+  border: 1px solid var(--border-soft);
+  border-radius: 24px;
+  padding: 30px 32px;
+  box-shadow: var(--shadow-strong);
+  backdrop-filter: blur(10px);
+}
+
+.earth-panel,
+.features {
+  background: linear-gradient(180deg, rgba(8, 26, 45, 0.7), rgba(7, 19, 31, 0.55));
+}
+
+.martian-panel,
+.reactions {
+  background: linear-gradient(180deg, rgba(54, 23, 13, 0.7), rgba(33, 14, 8, 0.58));
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.78rem;
+  opacity: 0.88;
+}
+
+h1, h2 {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.05;
+  margin-bottom: 18px;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin-bottom: 14px;
+}
+
+p, li, blockquote {
+  font-size: 1.03rem;
+  line-height: 1.7;
+}
+
+blockquote {
+  margin: 20px 0 0;
+  padding-left: 18px;
+  border-left: 3px solid rgba(255,255,255,0.38);
+  font-style: italic;
+  opacity: 0.96;
+}
+
+ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.advance {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.advance:hover {
+  transform: translateZ(24px) translateX(6px) scale(1.02);
+  box-shadow: 0 24px 54px rgba(0,0,0,0.5);
+}
+
+.theme-earth .advance:hover {
+  border-color: rgba(125, 211, 252, 0.7);
+}
+
+.theme-mars .advance:hover {
+  border-color: rgba(255, 158, 109, 0.78);
+}
+
+.theme-earth h1,
+.theme-earth h2,
+.theme-earth .eyebrow {
+  color: var(--earth-accent-2);
+}
+
+.theme-mars h1,
+.theme-mars h2,
+.theme-mars .eyebrow {
+  color: var(--mars-accent-2);
+}
+
+.theme-mars .martian-panel,
+.theme-mars .reactions {
+  font-family: 'Rubik Glitch', 'Space Grotesk', sans-serif;
+}
+
+.theme-mars .martian-panel p,
+.theme-mars .martian-panel blockquote,
+.theme-mars .reactions li {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.theme-mars h1,
+.theme-mars h2 {
+  text-shadow: 1px 0 rgba(255, 135, 72, 0.45), -1px 0 rgba(255, 220, 190, 0.35);
+}
+
+@media (max-width: 920px) {
+  .topbar {
+    padding: 20px 20px 6px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .scene {
+    min-height: auto;
+    padding: 18px 20px 24px;
+    grid-template-columns: 1fr;
+    align-content: start;
+    align-items: start;
+  }
+
+  .panel {
+    padding: 24px 22px;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+}
