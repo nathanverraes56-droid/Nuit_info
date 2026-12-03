@@ -3,16 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le Casino — Connexion</title>
-<link rel="stylesheet" href="style/style.css">
+<title>Connexion</title>
+<link rel="stylesheet" href="../src/css/style.css">
 </head>
 <body>
 <main class="board">
  <header>
-  <a href="index.html" class="heading">Connexion</a>
+  <a href="../index.html" class="heading">Connexion</a>
   <div class="top-icons">
-   <a class="auth-btn" href="index.html">← Retour</a>
-   <a class="auth-btn" href="index.html">Histoire</a>
+   <a class="auth-btn" href="../index.html">← Retour</a>
    <a class="auth-btn primary" href="inscription.html">Créer un compte</a>
   </div>
  </header>
@@ -33,7 +32,7 @@
  </section>
 </main>
 
-<script src="script.js"></script>
+<script src="../src/js/script.js"></script>
 <script>
 (function () {
   const USERS_DB_KEY = 'casino_mars_users_db_v1';
@@ -70,7 +69,7 @@
     msg.textContent = `Bienvenue ${foundUser.name} (${camp}) ! Redirection…`;
 
     setTimeout(() => {
-      window.location.href = 'index.html';
+      window.location.href = '../index.html';
     }, 800);
   });
 })();

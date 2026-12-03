@@ -1,47 +1,3 @@
-(() => {
- const overlay = document.getElementById('authOverlay');
- if (!overlay) return;
- const closeBtn = document.getElementById('authClose');
- const loginTab = document.getElementById('loginTab');
- const registerTab = document.getElementById('registerTab');
- const loginForm = document.getElementById('loginForm');
- const registerForm = document.getElementById('registerForm');
- const title = document.getElementById('authTitle');
- const subtitle = document.getElementById('authSubtitle');
-
- function setMode(mode) {
-   const registering = mode === 'register';
-   loginForm.hidden = registering;
-   registerForm.hidden = !registering;
-   loginTab.setAttribute('aria-selected', String(!registering));
-   registerTab.setAttribute('aria-selected', String(registering));
-   title.textContent = registering ? 'Rejoindre la table' : 'Bienvenue à la table';
-   subtitle.textContent = registering ? 'Créez votre espace en quelques instants.' : 'Connectez-vous pour retrouver votre espace.';
-   (registering ? registerForm : loginForm).querySelector('input').focus();
- }
- function open(mode) {
-   overlay.classList.add('open');
-   setMode(mode);
- }
- function close() { overlay.classList.remove('open'); }
- document.querySelectorAll('[data-open-auth]').forEach(button => button.addEventListener('click', () => open(button.dataset.openAuth)));
- closeBtn.addEventListener('click', close);
- loginTab.addEventListener('click', () => setMode('login'));
- registerTab.addEventListener('click', () => setMode('register'));
- overlay.addEventListener('click', event => { if (event.target === overlay) close(); });
- document.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
- loginForm.addEventListener('submit', event => {
-   event.preventDefault();
-   loginForm.querySelector('.auth-message').textContent = 'Interface prête : la vérification du compte sera reliée au serveur.';
- });
- registerForm.addEventListener('submit', event => {
-   event.preventDefault();
-   registerForm.querySelector('.auth-message').textContent = 'Formulaire validé ! Il reste à connecter la création de compte au serveur.';
- });
-})();
-/* =========================================================
-   GESTION GLOBALE DE LA SESSION (Connexion / Déconnexion)
-   ========================================================= */
 (function () {
   const USERS_DB_KEY = 'casino_mars_users_db_v1';
   const CURRENT_USER_KEY = 'casino_mars_user_v1';
@@ -62,12 +18,11 @@
     }
   }
 
-  function updateNavbarAuth() {
+  function updateNavbarAndRoutes() {
     const user = getCurrentUser();
     const topIconsList = document.querySelectorAll('.top-icons');
 
     topIconsList.forEach((container) => {
-      // Cible les boutons/liens "Connexion" et "Créer un compte"
       const authLinks = container.querySelectorAll(
         'a[href*="connexion.html"], a[href*="inscription.html"], #navLoginBtn, #navRegisterBtn'
       );
@@ -76,23 +31,20 @@
       const existingBadge = container.querySelector('.js-user-badge');
 
       if (user && user.name) {
-        // 1. Masque Connexion et Créer un compte
         authLinks.forEach((link) => {
           link.style.display = 'none';
         });
 
-        // 2. Affiche le nom et le camp du joueur connecté
         if (!existingBadge) {
           const campIcon = user.gender === 'marsien' ? '👽' : '👨‍🚀';
           const badge = document.createElement('span');
           badge.className = 'auth-btn js-user-badge';
           badge.style.cursor = 'default';
-          badge.style.opacity = '0.9';
+          badge.style.opacity = '0.92';
           badge.textContent = `${campIcon} ${user.name}`;
           container.appendChild(badge);
         }
 
-        // 3. Ajoute le bouton Déconnexion s'il n'existe pas encore
         if (!existingLogout) {
           const logoutBtn = document.createElement('button');
           logoutBtn.type = 'button';
@@ -107,7 +59,6 @@
           container.appendChild(logoutBtn);
         }
       } else {
-        // Non connecté : réaffiche Connexion / Créer un compte et retire Déconnexion
         authLinks.forEach((link) => {
           link.style.display = '';
         });
@@ -115,9 +66,15 @@
         if (existingLogout) existingLogout.remove();
       }
     });
+
+    // Si l'utilisateur connecté est Martien, bascule automatiquement les liens ayant data-mars-href
+    if (user && user.gender === 'marsien') {
+      document.querySelectorAll('a[data-mars-href]').forEach((link) => {
+        link.setAttribute('href', link.dataset.marsHref);
+      });
+    }
   }
 
-  // Synchronise aussi la modale (#loginForm / #registerForm) si présente sur la page
   const modalLoginForm = document.getElementById('loginForm');
   if (modalLoginForm) {
     modalLoginForm.addEventListener('submit', (event) => {
@@ -165,5 +122,5 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', updateNavbarAuth);
+  document.addEventListener('DOMContentLoaded', updateNavbarAndRoutes);
 })();

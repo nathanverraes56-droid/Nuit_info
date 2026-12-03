@@ -3,10 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le Musée — Navigation</title>
-<link rel="stylesheet" href="style/style.css">
+<title>Mission Mars — Navigation</title>
+<link rel="stylesheet" href="src/css/style.css">
 <style>
-  /* Force 4 cartes côte à côte en haut, et 3 cartes côte à côte centrées en bas */
   .cards {
     position: relative;
     z-index: 1;
@@ -17,11 +16,11 @@
     gap: 36px;
   }
   .photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
   .cards-row {
     display: flex !important;
     flex-direction: row !important;
@@ -37,7 +36,6 @@
     margin: 0;
     grid-column: auto !important;
   }
-  /* Passage sur 2 colonnes uniquement sur petit écran / mobile */
   @media (max-width: 760px) {
     .cards-row {
       flex-wrap: wrap !important;
@@ -54,8 +52,8 @@
  <header>
   <div class="heading">Que se passera-t-il dans 20 ans ?</div>
   <div class="top-icons">
-   <a class="auth-btn" href="connexion.html">Connexion</a>
-   <a class="auth-btn primary" href="inscription.html">Créer un compte</a>
+   <a class="auth-btn" href="pages/connexion.html">Connexion</a>
+   <a class="auth-btn primary" href="pages/inscription.html">Créer un compte</a>
   </div>
  </header>
  <p class="intro">Choisissez votre prochaine destination</p>
@@ -64,46 +62,48 @@
  </svg>
  <nav class="cards" aria-label="Navigation principale">
   <div class="cards-row row-4">
-    <a class="polaroid" href="" aria-label="Aller à l'accueil">
-    <div class="photo"><img src="img/espace.png"></div>
-    <div class="caption">1. La solution aux déchets</div>
+    <a class="polaroid" href="pages/dechetespace.html" aria-label="1. La solution aux déchets">
+      <div class="photo"><img src="src/images/espace.png" alt="La solution aux déchets"></div>
+      <div class="caption">1. La solution aux déchets</div>
     </a>
 
-    <a class="polaroid" href="a" aria-label="Aller à l'accueil">
-    <div class="photo"><img src="img/velo.png"></div>
-    <div class="caption">3. La superbe invention: le vélo </div>
+    <a class="polaroid" href="pages/velo.html" aria-label="3. La superbe invention : le vélo">
+      <div class="photo"><img src="src/images/velo.png" alt="Le vélo"></div>
+      <div class="caption">3. La superbe invention : le vélo</div>
     </a>
 
-    <a class="polaroid" href="a" aria-label="Aller à l'accueil">
-    <div class="photo"><img src="img/traducteur.png"></div>
-    <div class="caption">5. Le traducteur</div>
+    <a class="polaroid" href="pages/traduction.html" aria-label="5. Le traducteur">
+      <div class="photo"><img src="src/images/traducteur.png" alt="Le traducteur"></div>
+      <div class="caption">5. Le traducteur</div>
     </a>
 
-    <a class="polaroid" href="a" aria-label="Aller à l'accueil">
-    <div class="photo"><img src="img/ensemble.png"></div>
-    <div class="caption">7. Vivons ensemble</div>
+    <a class="polaroid" href="pages/conseilinter.html" aria-label="7. Vivons ensemble">
+      <div class="photo"><img src="src/images/ensemble.png" alt="Vivons ensemble"></div>
+      <div class="caption">7. Vivons ensemble</div>
     </a>
   </div>
 
   <div class="cards-row row-3">
-    <a class="polaroid" href="a" aria-label="Aller à l'accueil">
-    <div class="photo"><img src="img/mars-premier-pas.png"></div>
-    <div class="caption">2. Rencontre sur Mars</div>
+    <a class="polaroid" href="pages/arrivermars.html" aria-label="2. Rencontre sur Mars">
+      <div class="photo"><img src="src/images/mars-premier-pas.png" alt="Rencontre sur Mars"></div>
+      <div class="caption">2. Rencontre sur Mars</div>
     </a>
 
-    <a class="polaroid" href="a" aria-label="Aller à l'accueil">
-    <div class="photo"><img src="img/choque.png"></div>
-    <div class="caption">4. Une autre peau</div>
+    <a class="polaroid" href="pages/chaussette.html" aria-label="4. Une autre peau">
+      <div class="photo"><img src="src/images/choque.png" alt="Une autre peau"></div>
+      <div class="caption">4. Une autre peau</div>
     </a>
 
-    <a class="polaroid" href="a" aria-label="Aller à l'accueil">
-    <div class="photo"><img src="img/casino.png"></div>
-    <div class="caption">6. Allons jouer !</div>
+    <a class="polaroid" href="pages/roulette.html" aria-label="6. Allons jouer !">
+      <div class="photo"><img src="src/images/casino.png" alt="Allons jouer"></div>
+      <div class="caption">6. Allons jouer !</div>
     </a>
   </div>
  </nav>
- <p class="note">Survolez une photo pour la mettre en évidence, puis cliquez pour ouvrir la rubrique correspondante.<br>Les noms de fichiers des pages sont modifiables dans le code.</p>
- <footer>Une expérience à découvrir · Depuis la table</footer>
+ <p class="note">Survolez une photo pour la mettre en évidence, puis cliquez pour ouvrir la rubrique correspondante.</p>
+ <footer>Une expérience à découvrir</footer>
 </main>
+
+<script src="src/js/script.js"></script>
 </body>
 </html>
