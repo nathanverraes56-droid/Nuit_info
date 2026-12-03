@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le Casino — Créer un compte</title>
+<title>Créer un compte</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="board">
  <header>
-  <a href="index.html" class="heading">Créer un compte</a>
+  <a href="index.html" class="heading">Inscription</a>
   <div class="top-icons">
-   <a class="auth-btn" href="index.html">← Tableau</a>
+   <a class="auth-btn" href="index.html">← Retour</a>
+   <a class="auth-btn" href="index.html">Histoire</a>
    <a class="auth-btn" href="connexion.html">Connexion</a>
   </div>
  </header>
- <p class="intro">Rejoindre la table · Créez votre espace en quelques instants</p>
+
  <section class="page-content">
   <h2>Créer un compte</h2>
   <form class="auth-form" id="registerPageForm">
@@ -39,15 +40,58 @@
    <button class="auth-submit" type="submit">Créer mon compte</button>
    <p class="auth-message" aria-live="polite"></p>
   </form>
-  <p class="auth-legal">Déjà un compte ? <a href="connexion.html" style="color:#e3c17b;">Se connecter</a>. Prototype visuel : la création de compte réelle nécessitera un serveur et une base de données.</p>
+  <p class="auth-legal">Déjà inscrit ? <a href="connexion.html" style="color:#e3c17b;">Se connecter</a>.</p>
  </section>
- <footer>Une expérience à découvrir · Depuis la table</footer>
 </main>
+
+<script src="script.js"></script>
 <script>
-document.getElementById('registerPageForm').addEventListener('submit', event => {
-  event.preventDefault();
-  event.target.querySelector('.auth-message').textContent = 'Formulaire validé ! Il reste à connecter la création de compte au serveur.';
-});
+(function () {
+  const USERS_DB_KEY = 'casino_mars_users_db_v1';
+  const CURRENT_USER_KEY = 'casino_mars_user_v1';
+
+  function getUsers() {
+    try {
+      return JSON.parse(localStorage.getItem(USERS_DB_KEY)) || [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  document.getElementById('registerPageForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+    const form = event.target;
+    const msg = form.querySelector('.auth-message');
+    const data = new FormData(form);
+
+    const name = String(data.get('name') || '').trim();
+    const email = String(data.get('email') || '').trim().toLowerCase();
+    const password = String(data.get('password') || '');
+    const gender = String(data.get('gender') || '');
+
+    if (!name || !email || !password || !gender) return;
+
+    const users = getUsers();
+    if (users.some(u => u.email === email)) {
+      msg.style.color = '#ff9c8a';
+      msg.textContent = 'Cette adresse e-mail est déjà utilisée.';
+      return;
+    }
+
+    const newUser = { name, email, password, gender, balance: 1000 };
+    users.push(newUser);
+    localStorage.setItem(USERS_DB_KEY, JSON.stringify(users));
+    localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(newUser));
+
+    const camp = gender === 'marsien' ? 'Martien' : 'Humain';
+    msg.style.color = '#8cf5c8';
+    msg.textContent = `Compte créé (${camp}) ! Redirection…`;
+
+    setTimeout(() => {
+      window.location.href = 'index.html';
+    }, 800);
+  });
+})();
 </script>
 </body>
 </html>
