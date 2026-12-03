@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le Musée — Navigation</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style/style.css">
 <style>
   /* Force 4 cartes côte à côte en haut, et 3 cartes côte à côte centrées en bas */
   .cards {
@@ -16,6 +16,12 @@
     flex-direction: column !important;
     gap: 36px;
   }
+  .photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
   .cards-row {
     display: flex !important;
     flex-direction: row !important;
@@ -58,16 +64,42 @@
  </svg>
  <nav class="cards" aria-label="Navigation principale">
   <div class="cards-row row-4">
-    <a class="polaroid" href="index.html" aria-label="Aller à l'accueil"><div class="photo"><span class="symbol">♛</span><small>WELCOME TO THE TABLE</small></div><div class="caption">Accueil</div></a>
-    <a class="polaroid" href="jeux.html" aria-label="Découvrir les jeux"><div class="photo"><span class="symbol">♠ ♥</span><small>PLACE YOUR BET</small></div><div class="caption">Les jeux</div></a>
-    <a class="polaroid" href="evenements.html" aria-label="Voir les événements"><div class="photo"><span class="symbol">♦</span><small>COMING SOON</small></div><div class="caption">Événements</div></a>
-    <a class="polaroid" href="apropos.html" aria-label="En savoir plus"><div class="photo"><span class="symbol">♣</span><small>OUR STORY</small></div><div class="caption">À propos</div></a>
+    <a class="polaroid" href="" aria-label="Aller à l'accueil">
+    <div class="photo"><img src="img/espace.png"></div>
+    <div class="caption">1. La solution aux déchets</div>
+    </a>
+
+    <a class="polaroid" href="a" aria-label="Aller à l'accueil">
+    <div class="photo"><img src="img/velo.png"></div>
+    <div class="caption">3. La superbe invention: le vélo </div>
+    </a>
+
+    <a class="polaroid" href="a" aria-label="Aller à l'accueil">
+    <div class="photo"><img src="img/traducteur.png"></div>
+    <div class="caption">5. Le traducteur</div>
+    </a>
+
+    <a class="polaroid" href="a" aria-label="Aller à l'accueil">
+    <div class="photo"><img src="img/ensemble.png"></div>
+    <div class="caption">7. Vivons ensemble</div>
+    </a>
   </div>
 
   <div class="cards-row row-3">
-    <a class="polaroid" href="contact.html" aria-label="Contacter l'équipe"><div class="photo"><span class="symbol">✉</span><small>GET IN TOUCH</small></div><div class="caption">Contact</div></a>
-    <a class="polaroid" href="reservations.html" aria-label="Faire une réservation"><div class="photo"><span class="symbol">♢</span><small>BOOK YOUR PLACE</small></div><div class="caption">Réservations</div></a>
-    <a class="polaroid" href="vip.html" aria-label="Découvrir l'espace VIP"><div class="photo"><span class="symbol">★</span><small>PRIVATE SALON</small></div><div class="caption">Salon VIP</div></a>
+    <a class="polaroid" href="a" aria-label="Aller à l'accueil">
+    <div class="photo"><img src="img/mars-premier-pas.png"></div>
+    <div class="caption">2. Rencontre sur Mars</div>
+    </a>
+
+    <a class="polaroid" href="a" aria-label="Aller à l'accueil">
+    <div class="photo"><img src="img/choque.png"></div>
+    <div class="caption">4. Une autre peau</div>
+    </a>
+
+    <a class="polaroid" href="a" aria-label="Aller à l'accueil">
+    <div class="photo"><img src="img/casino.png"></div>
+    <div class="caption">6. Allons jouer !</div>
+    </a>
   </div>
  </nav>
  <p class="note">Survolez une photo pour la mettre en évidence, puis cliquez pour ouvrir la rubrique correspondante.<br>Les noms de fichiers des pages sont modifiables dans le code.</p>
