@@ -282,38 +282,18 @@ $isMartian = ($user && ($user['gender'] ?? '') === 'marsien');
             <article class="story" id="aproposTerrien">
                 <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Notre Projet / Point de vue Terrien</p>
                 <p class="kicker">ENTRE LA TERRE ET MARS</p>
-                <h1>À propos de <em>l'expérience.</em></h1>
-                <p class="intro">Une exploration interactive en deux points de vue — Terrien et Martien — pour imaginer comment l'humanité et une civilisation voisine pourraient se rencontrer, dialoguer et cohabiter dans vingt ans.</p>
-                <section class="messages" aria-label="Piliers du projet">
-                    <div class="message">
-                        <span class="number" aria-hidden="true">01</span>
-                        <p><strong>Double lecture.</strong> Chaque chapitre s'adapte à votre profil pour révéler la perception terrienne ou martienne des mêmes événements.</p>
-                    </div>
-                    <div class="message">
-                        <span class="number" aria-hidden="true">02</span>
-                        <p><strong>Le traducteur universel.</strong> Au fil des échanges, les signaux sonores et visuels convergent vers une compréhension mutuelle.</p>
-                    </div>
-                </section>
-                <p class="quote">« Comprendre l'autre commence toujours par accepter de regarder le monde depuis son horizon, qu'il soit bleu ou ocre. »</p>
+                <h1>Apprendre à <em>se comprendre.</em></h1>
+                <p class="intro">Sans alphabet commun ni traducteur capable de décoder leurs signaux, la poussière rouge devient notre premier support d'échange.</p>
+                <p class="quote">« Essayant de communiquer avec les Martiens pour éviter de nouvelles incompréhensions, Rufus décida de commencer à compter pour tenter de se faire comprendre. Il dessina alors un 1 dans le sable rouge, puis fit un pas en avant pour illustrer son geste. Il continua ensuite avec le chiffre 2, en faisant deux pas, puis répéta l'opération avec les chiffres suivants. Il espérait ainsi réussir à établir un premier contact avec les Martiens et leur faire comprendre qu'il venait en paix. En fonction des réponses des Martiens, nous avons développé des instruments de traduction, dans un premier temps d'arithmétique, puis linguistique. »</p>
             </article>
         <?php else: ?>
             <!-- Point de vue Martien -->
             <article class="story" id="aproposMartien">
                 <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Archives du Cratère / Point de vue Martien</p>
                 <p class="kicker">ENTRE MARS ET LA TERRE</p>
-                <h1>Deux mondes, <em>un même récit.</em></h1>
-                <p class="intro">Depuis l'arrivée des premiers explorateurs venus de l'astre bleu, nos chroniques consignent chaque étape de ce rapprochement inédit entre nos deux peuples.</p>
-                <section class="messages" aria-label="Piliers martiens">
-                    <div class="message">
-                        <span class="number" aria-hidden="true">01</span>
-                        <p><strong>Observer et traduire.</strong> Nos capteurs harmoniques décodent désormais les fréquences vocales et les symboles des visiteurs.</p>
-                    </div>
-                    <div class="message">
-                        <span class="number" aria-hidden="true">02</span>
-                        <p><strong>Partager nos savoirs.</strong> De leurs étranges machines à deux roues jusqu'à nos cités souterraines, chaque découverte nourrit notre alliance.</p>
-                    </div>
-                </section>
-                <p class="quote">« Ce que les Terriens nomment conquête spatiale est devenu pour nous le début d'un dialogue entre deux civilisations. »</p>
+                <h1>Apprendre à <em>se comprendre.</em></h1>
+                <p class="intro">Sans alphabet commun ni traducteur capable de décoder leurs signaux, la poussière rouge devient notre premier support d'échange.</p>
+                <p class="quote">« Notre nouvel ami commença à tracer des symboles au sol et à se déplacer en conséquence. Nous comprîmes alors qu'il tentait de nous enseigner son modèle mathématique. Nous dessinâmes alors nos propres symboles à notre tour afin d'établir une base commune. Nous réalisâmes que nos bases étaient différentes : notre vis-à-vis utilisait une base 10 en raison de ses doigts et nous, une base 6 pour les mêmes raisons. Nous prîmes beaucoup de plaisir à apprendre à communiquer. Ce fut long et fastidieux, mais nous parvînmes à nous comprendre. »</p>
             </article>
         <?php endif; ?>
     </main>

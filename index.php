@@ -625,6 +625,85 @@ $isMartian = ($user && ($user['gender'] ?? '') === 'marsien');
       opacity: 0;
     }
   }
+
+  /* =========================================================
+     LIEN MENTIONS LÉGALES DYNAMIQUE SELON L'UTILISATEUR
+     ========================================================= */
+  footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1.25rem;
+  }
+
+  footer .legal-link,
+  footer .legal-link:visited {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    backdrop-filter: blur(8px);
+    transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  }
+
+  footer .legal-link:hover {
+    transform: translateY(-2px);
+  }
+
+  footer .legal-icon {
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  /* 1. Visiteur non connecté (Style Musée Doré) */
+  footer .legal-link.legal-guest,
+  footer .legal-link.legal-guest:visited {
+    background: rgba(18, 15, 10, 0.78);
+    border: 1px solid rgba(229, 196, 116, 0.45);
+    color: #f3d486;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+  footer .legal-link.legal-guest:hover {
+    background: rgba(229, 196, 116, 0.18);
+    border-color: #f3d486;
+    box-shadow: 0 8px 24px rgba(212, 175, 55, 0.28);
+  }
+
+  /* 2. Utilisateur Terrien (Style Orbital Turquoise) */
+  footer .legal-link.legal-earth,
+  footer .legal-link.legal-earth:visited {
+    background: rgba(11, 28, 34, 0.82);
+    border: 1px solid rgba(45, 212, 191, 0.5);
+    color: #5eead4;
+    box-shadow: 0 6px 20px rgba(45, 212, 191, 0.18);
+  }
+  footer .legal-link.legal-earth:hover {
+    background: rgba(45, 212, 191, 0.2);
+    border-color: #2dd4bf;
+    color: #f0fdfa;
+    box-shadow: 0 8px 26px rgba(45, 212, 191, 0.4);
+  }
+
+  /* 3. Utilisateur Martien (Style Rouge / Corail Martien) */
+  footer .legal-link.legal-martian,
+  footer .legal-link.legal-martian:visited {
+    background: rgba(38, 14, 14, 0.84);
+    border: 1px solid rgba(251, 113, 133, 0.55);
+    color: #fda4af;
+    box-shadow: 0 6px 20px rgba(244, 63, 94, 0.22);
+  }
+  footer .legal-link.legal-martian:hover {
+    background: rgba(251, 113, 133, 0.22);
+    border-color: #fb7185;
+    color: #fff1f2;
+    box-shadow: 0 8px 26px rgba(251, 113, 133, 0.45);
+  }
 </style>
 </head>
 <body>
@@ -757,7 +836,29 @@ $isMartian = ($user && ($user['gender'] ?? '') === 'marsien');
   </div>
  </nav>
  <p class="note">Survolez une photo pour la mettre en évidence, puis cliquez pour ouvrir la rubrique correspondante.</p>
- <footer>Une expérience à découvrir <a href="pages/mentionslegales.html"></footer>
+ <?php
+   $legalClass = 'legal-guest';
+   $legalIcon  = '⚖️';
+   $legalLabel = 'Mentions Légales';
+
+   if ($user) {
+     if ($isMartian) {
+       $legalClass = 'legal-martian';
+       $legalIcon  = '👽';
+       $legalLabel = 'Mentions Légales · Code Martien';
+     } else {
+       $legalClass = 'legal-earth';
+       $legalIcon  = '👨‍🚀';
+       $legalLabel = 'Mentions Légales · Charte Terrestre';
+     }
+   }
+ ?>
+ <footer>
+   <a class="legal-link <?= $legalClass ?>" href="pages/mentionslegales.php">
+     <span class="legal-icon" aria-hidden="true"><?= $legalIcon ?></span>
+     <span><?= $legalLabel ?></span>
+   </a>
+ </footer>
 </main>
 
 <script>

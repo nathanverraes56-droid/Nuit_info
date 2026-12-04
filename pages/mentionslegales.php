@@ -159,10 +159,8 @@ $lastUpdate = '[Date de mise à jour, ex. : 04/12/2026]';
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="../index.html">Mission Vélo</a>
     <nav class="top-icons" aria-label="Navigation">
-      <a class="switch-btn" href="velo.php">← Retour à Mission Vélo</a>
-      <a class="switch-btn" href="../index.html">Accueil</a>
+      <a class="switch-btn" href="../index.php">Accueil</a>
     </nav>
   </header>
 
@@ -179,7 +177,6 @@ $lastUpdate = '[Date de mise à jour, ex. : 04/12/2026]';
       <ul>
         <li><strong>Nom ou raison sociale :</strong> Les défaillants</li>
         <li><strong>Statut :</strong> Nuit de l'info</li>
-        <li><strong>Adresse :</strong> [Adresse postale complète]</li>
         <li><strong>Courriel de contact :</strong> nathan.verraes@etu.univ-littoral.fr</li>
       </ul>
 
@@ -206,7 +203,7 @@ $lastUpdate = '[Date de mise à jour, ex. : 04/12/2026]';
         Les informations recueillies lors de la création d'un compte ou de l'utilisation des fonctionnalités du site sont traitées afin de gérer l'accès aux services et l'attribution des rôles utilisateur.
       </p>
       <p>
-        Conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition sur vos données. Pour exercer ces droits, contactez : <a href="mailto:[adresse@exemple.fr]">[adresse@exemple.fr]</a>.
+        Conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition sur vos données. </a>.
       </p>
 
       <h2>5. Stockage local et cookies</h2>

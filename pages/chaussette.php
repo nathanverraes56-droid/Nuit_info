@@ -48,7 +48,7 @@ $isMartian = ($user && ($user['gender'] ?? '') === 'marsien');
                 radial-gradient(circle at 18% 15%, var(--bg-glow), transparent 45%),
                 radial-gradient(circle at 82% 85%, var(--bg-glow), transparent 50%),
                 linear-gradient(var(--bg-overlay), var(--bg-overlay)),
-                url("../src/images/debut_de_lacommunication.png");
+                url("../src/images/debut_de_lacomprension.png");
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -246,9 +246,9 @@ $isMartian = ($user && ($user['gender'] ?? '') === 'marsien');
             <article class="story" id="dialogueHumain">
                 <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Journal de bord / Point de vue Humain</p>
                 <p class="kicker">DÉCHIFFRER L'INCONNU</p>
-                <h1>Apprendre à <em>se comprendre.</em></h1>
-                <p class="intro">Sans alphabet commun ni traducteur capable de décoder leurs signaux, la poussière rouge devient notre premier support d'échange.</p>
-                <p class="quote">« Passé le choc de la rencontre, Rufus James comprit rapidement que l'exploration ne faisait que commencer : il fallait désormais apprendre à se comprendre. Sans alphabet commun ni traducteur capable de décoder leurs signaux, il s'agenouilla dans la poussière rouge et traça des formes simples — les orbites du système solaire, des suites mathématiques et les contours de la Terre et de Mars — en associant chaque geste à un mot prononcé lentement. Peu à peu, à force de patience et de signes partagés dans le sable ocre, les premières bases d'un langage commun virent le jour. »</p>
+                <h1>Une nouvelle <em>peau</em></h1>
+                <p class="intro">Une incompréhension qui a failli ruinée la paix</p>
+                <p class="quote">« Après avoir longuement marché sur la planète Mars, notre explorateur Rufus James sentit soudain une gêne dans sa chaussure : un caillou s'y était malencontreusement glissé. Il décida alors de se mettre à l'abri dans un endroit sûr afin de retirer sa chaussure. Mais, à sa grande surprise, il se rendit compte que le caillou ne se trouvait pas dans celle-ci, mais bien dans sa chaussette ! Il l'enleva donc, retira le petit caillou, puis releva la tête… C'est alors qu'il aperçut les aliens devant lui, qui resté choqué par ce qu'ils venaient de voir.»</p>
             </article>
         <?php else: ?>
             <!-- Point de vue Martien -->
@@ -256,7 +256,7 @@ $isMartian = ($user && ($user['gender'] ?? '') === 'marsien');
                 <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Chronique du Cratère / Point de vue Martien</p>
                 <p class="kicker">PREMIERS SIGNES PARTAGÉS</p>
                 <h1>Les astres comme <em>langage commun.</em></h1>
-                <p class="intro">Ses vibrations sonores différaient de notre communication harmonique, mais ses tracés dans le sable ocre étaient universels.</p>
+                <p class="intro">Une incompréhension qui a failli ruinée la paix</p>
                 <p class="quote">« L'être en combinaison blanche émettait à travers sa visière des vibrations sonores rythmées, bien différentes de notre communication harmonique. Lorsqu'il s'accroupit pour dessiner dans la poussière rouge les astres de notre ciel et des suites logiques, nous avons aussitôt saisi son intention. En reproduisant ses symboles à côté des nôtres et en répondant à ses gestes, nous avons entamé le déchiffrage de sa langue tout en lui enseignant les premiers fondements de la nôtre. »</p>
             </article>
         <?php endif; ?>

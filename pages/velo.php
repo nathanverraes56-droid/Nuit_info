@@ -8,7 +8,7 @@ $isMartian = ($user && ($user['gender'] ?? '') === 'marsien');
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mission Vélo - Point de vue Terrien</title>
+  <title>Mission Vélo - <?= $isMartian ? 'Point de vue Martien' : 'Point de vue Terrien' ?></title>
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -30,6 +30,18 @@ $isMartian = ($user && ($user['gender'] ?? '') === 'marsien');
       --text-muted: #99f6e4;
     }
 
+    body.theme-mars {
+      --bg-base: #1c0c0a;
+      --bg-radial: rgba(244, 63, 94, 0.18);
+      --bg-overlay: rgba(28, 12, 10, 0.74);
+      --panel-bg: rgba(38, 16, 14, 0.88);
+      --panel-border: rgba(251, 113, 133, 0.28);
+      --accent: #fb7185;
+      --accent-soft: rgba(251, 113, 133, 0.16);
+      --text-main: #fff1f2;
+      --text-muted: #fecdd3;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -38,7 +50,12 @@ $isMartian = ($user && ($user['gender'] ?? '') === 'marsien');
       background-image:
         radial-gradient(circle at 15% 20%, var(--bg-radial), transparent 45%),
         radial-gradient(circle at 85% 80%, var(--bg-radial), transparent 50%),
-        linear-gradient(var(--bg-overlay), var(--bg-overlay));
+        linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+        url("../src/images/velo.png");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
       color: var(--text-main);
       line-height: 1.65;
       display: flex;
@@ -91,6 +108,13 @@ $isMartian = ($user && ($user['gender'] ?? '') === 'marsien');
     .top-icons .switch-btn:hover,
     .top-icons .auth-btn:hover {
       background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .top-icons .switch-btn.primary,
+    .top-icons .auth-btn.primary {
+      background: var(--accent);
+      color: #091312;
       border-color: var(--accent);
     }
 
@@ -266,69 +290,133 @@ $isMartian = ($user && ($user['gender'] ?? '') === 'marsien');
     }
   </style>
 </head>
-<body class="theme-earth">
+<body class="<?= $isMartian ? 'theme-mars' : 'theme-earth' ?>">
   <header class="topbar">
     <a class="brand" href="../index.php">Mission Vélo</a>
     <nav class="top-icons" aria-label="Navigation">
       <a class="switch-btn" href="../index.php">← Retour</a>
-      <a class="switch-btn" href="connexion.php">Connexion</a>
-      <a class="switch-btn" href="inscription.php">Créer un compte</a>
+      <?php if ($user): ?>
+        <span class="switch-btn" style="cursor: default;">
+          <?= $isMartian ? '👽' : '👨‍🚀' ?> <?= htmlspecialchars($user['name']) ?>
+        </span>
+        <a class="switch-btn primary" href="deconnexion.php">Déconnexion</a>
+      <?php else: ?>
+        <a class="switch-btn" href="connexion.php">Connexion</a>
+        <a class="switch-btn primary" href="inscription.php">Créer un compte</a>
+      <?php endif; ?>
     </nav>
   </header>
 
   <main class="scene">
-    <section class="panel earth-panel advance" id="veloTerrien1">
-      <p class="eyebrow">Innovation terrestre</p>
-      <h1>Le premier vélo présenté à Mars.</h1>
-      <p>
-        Après avoir conquis les routes de la Terre, nous apportons maintenant notre mobilité douce jusqu'aux plaines martiennes.
-        Léger, robuste et sans émission, ce vélo incarne une nouvelle manière de se déplacer, même au bout du système solaire.
-      </p>
-      <p>
-        Pour nous, c'est une avancée symbolique : moins de carburant, plus d'autonomie, et une démonstration élégante du savoir-faire humain.
-      </p>
-      <blockquote>
-        « Une invention simple, durable et universelle. Même Mars mérite son premier coup de pédale. »
-      </blockquote>
+    <?php if ($isMartian): ?>
+      <!-- =========================================================
+           VUE 1 : POINT DE VUE MARTIEN
+           ========================================================= -->
+      <section class="panel mars-panel advance" id="veloMarsien1">
+        <p class="eyebrow">Observation martienne</p>
+        <h1>Un étrange engin à deux roues venu de la Terre.</h1>
+        <p>
+          Lorsque les Terriens ont déchargé cette structure métallique sur le sol rouge, nos ingénieurs ont d'abord cherché son réacteur à plasma.
+          Contre toute attente, l'appareil ne possède ni propulseur, ni batterie, ni stabilisateur magnétique.
+        </p>
+        <p>
+          Pourtant, dès qu'un humain pose ses pieds sur les leviers centraux, l'engin file à travers nos plaines avec un silence fascinant.
+        </p>
+        <blockquote>
+          « Aucun carburant, aucune énergie orbitale… et pourtant, ils avancent à la seule force de leurs jambes. »
+        </blockquote>
 
-      <div class="stage-wrap">
-        <img src="../src/images/velo_decat.jpg" alt="Vélo présenté dans le cadre de Mission Vélo">
-        <button type="button" class="hotspot" style="top: 72%; left: 24%;" data-part="roues" aria-pressed="true" aria-label="Inspecter les roues">1</button>
-        <button type="button" class="hotspot" style="top: 34%; left: 66%;" data-part="guidon" aria-pressed="false" aria-label="Inspecter le guidon">2</button>
-        <button type="button" class="hotspot" style="top: 66%; left: 52%;" data-part="pedales" aria-pressed="false" aria-label="Inspecter les pédales">3</button>
-        <button type="button" class="hotspot" style="top: 48%; left: 45%;" data-part="cadre" aria-pressed="false" aria-label="Inspecter le cadre">4</button>
-      </div>
+        <div class="stage-wrap">
+          <img src="../src/images/velo_decat.jpg" alt="Analyse martienne du vélo terrestre">
+          <button type="button" class="hotspot" style="top: 72%; left: 24%;" data-part="roues" aria-pressed="true" aria-label="Analyser les roues">1</button>
+          <button type="button" class="hotspot" style="top: 34%; left: 66%;" data-part="guidon" aria-pressed="false" aria-label="Analyser le guidon">2</button>
+          <button type="button" class="hotspot" style="top: 66%; left: 52%;" data-part="pedales" aria-pressed="false" aria-label="Analyser les pédales">3</button>
+          <button type="button" class="hotspot" style="top: 48%; left: 45%;" data-part="cadre" aria-pressed="false" aria-label="Analyser le cadre">4</button>
+        </div>
 
-      <div class="hotspot-tabs" role="tablist" aria-label="Pièces du vélo">
-        <button type="button" class="hotspot-tab" role="tab" data-part="roues" aria-selected="true">1. Roues</button>
-        <button type="button" class="hotspot-tab" role="tab" data-part="guidon" aria-selected="false">2. Guidon</button>
-        <button type="button" class="hotspot-tab" role="tab" data-part="pedales" aria-selected="false">3. Pédales</button>
-        <button type="button" class="hotspot-tab" role="tab" data-part="cadre" aria-selected="false">4. Cadre</button>
-      </div>
-    </section>
+        <div class="hotspot-tabs" role="tablist" aria-label="Composants analysés">
+          <button type="button" class="hotspot-tab" role="tab" data-part="roues" aria-selected="true">1. Anneaux</button>
+          <button type="button" class="hotspot-tab" role="tab" data-part="guidon" aria-selected="false">2. Barre</button>
+          <button type="button" class="hotspot-tab" role="tab" data-part="pedales" aria-selected="false">3. Leviers</button>
+          <button type="button" class="hotspot-tab" role="tab" data-part="cadre" aria-selected="false">4. Châssis</button>
+        </div>
+      </section>
 
-    <section class="panel features advance" id="veloTerrien2">
-      <h2>Pourquoi ce vélo ?</h2>
-      <ul>
-        <li>Transport individuel simple et fiable</li>
-        <li>Énergie 100 % musculaire</li>
-        <li>Entretien limité et mécanique accessible</li>
-        <li>Symbole d'échange entre civilisations</li>
-      </ul>
+      <section class="panel features advance" id="veloMarsien2">
+        <h2>Ce que nos capteurs révèlent</h2>
+        <ul>
+          <li>Propulsion 100 % biologique sans carburant</li>
+          <li>Équilibre gyroscopique sur seulement deux appuis</li>
+          <li>Mécanique ouverte réparable sans atelier orbital</li>
+          <li>Premier objet d'échange culturel Terre–Mars</li>
+        </ul>
 
-      <div class="part-inspect" data-inspect-box="earth">
-        <span class="eyebrow" id="earthPartBadge">Zone #1 — Appui au sol</span>
-        <h3 id="earthPartTitle">Les roues</h3>
-        <p id="earthPartDesc"></p>
-        <blockquote class="part-quote" id="earthPartQuote"></blockquote>
-      </div>
-    </section>
+        <div class="part-inspect" data-inspect-box="mars">
+          <span class="eyebrow" id="partBadge">Analyse #1 — Contact au sol</span>
+          <h3 id="partTitle">Les anneaux de roulement</h3>
+          <p id="partDesc"></p>
+          <blockquote class="part-quote" id="partQuote"></blockquote>
+        </div>
+      </section>
+
+    <?php else: ?>
+      <!-- =========================================================
+           VUE 2 : POINT DE VUE TERRIEN (OU VISITEUR)
+           ========================================================= -->
+      <section class="panel earth-panel advance" id="veloTerrien1">
+        <p class="eyebrow">Innovation terrestre</p>
+        <h1>Le premier vélo présenté à Mars.</h1>
+        <p>
+          Après avoir conquis les routes de la Terre, nous apportons maintenant notre mobilité douce jusqu'aux plaines martiennes.
+          Léger, robuste et sans émission, ce vélo incarne une nouvelle manière de se déplacer, même au bout du système solaire.
+        </p>
+        <p>
+          Pour nous, c'est une avancée symbolique : moins de carburant, plus d'autonomie, et une démonstration élégante du savoir-faire humain.
+        </p>
+        <blockquote>
+          « Une invention simple, durable et universelle. Même Mars mérite son premier coup de pédale. »
+        </blockquote>
+
+        <div class="stage-wrap">
+          <img src="../src/images/velo_decat.jpg" alt="Vélo présenté dans le cadre de Mission Vélo">
+          <button type="button" class="hotspot" style="top: 72%; left: 24%;" data-part="roues" aria-pressed="true" aria-label="Inspecter les roues">1</button>
+          <button type="button" class="hotspot" style="top: 34%; left: 66%;" data-part="guidon" aria-pressed="false" aria-label="Inspecter le guidon">2</button>
+          <button type="button" class="hotspot" style="top: 66%; left: 52%;" data-part="pedales" aria-pressed="false" aria-label="Inspecter les pédales">3</button>
+          <button type="button" class="hotspot" style="top: 48%; left: 45%;" data-part="cadre" aria-pressed="false" aria-label="Inspecter le cadre">4</button>
+        </div>
+
+        <div class="hotspot-tabs" role="tablist" aria-label="Pièces du vélo">
+          <button type="button" class="hotspot-tab" role="tab" data-part="roues" aria-selected="true">1. Roues</button>
+          <button type="button" class="hotspot-tab" role="tab" data-part="guidon" aria-selected="false">2. Guidon</button>
+          <button type="button" class="hotspot-tab" role="tab" data-part="pedales" aria-selected="false">3. Pédales</button>
+          <button type="button" class="hotspot-tab" role="tab" data-part="cadre" aria-selected="false">4. Cadre</button>
+        </div>
+      </section>
+
+      <section class="panel features advance" id="veloTerrien2">
+        <h2>Pourquoi ce vélo ?</h2>
+        <ul>
+          <li>Transport individuel simple et fiable</li>
+          <li>Énergie 100 % musculaire</li>
+          <li>Entretien limité et mécanique accessible</li>
+          <li>Symbole d'échange entre civilisations</li>
+        </ul>
+
+        <div class="part-inspect" data-inspect-box="earth">
+          <span class="eyebrow" id="partBadge">Zone #1 — Appui au sol</span>
+          <h3 id="partTitle">Les roues</h3>
+          <p id="partDesc"></p>
+          <blockquote class="part-quote" id="partQuote"></blockquote>
+        </div>
+      </section>
+    <?php endif; ?>
   </main>
 
-  <script src="../src/js/script.js"></script>
   <script>
   (function () {
-    const PARTS = {
+    const IS_MARTIAN = <?= $isMartian ? 'true' : 'false' ?>;
+
+    const EARTH_PARTS = {
       roues: {
         badge: 'Zone #1 — Appui au sol',
         title: 'Les roues',
@@ -355,14 +443,42 @@ $isMartian = ($user && ($user['gender'] ?? '') === 'marsien');
       }
     };
 
+    const MARTIAN_PARTS = {
+      roues: {
+        badge: 'Analyse #1 — Contact au sol',
+        title: 'Les anneaux de roulement',
+        desc: 'Deux cercles souples remplis de gaz comprimé qui roulent sur la poussière d’oxyde de fer sans s’enfoncer.',
+        quote: '« Une adhérence étonnante sur nos plaines rouges sans sustenteur. »'
+      },
+      guidon: {
+        badge: 'Analyse #2 — Orientation',
+        title: 'La barre de direction',
+        desc: 'Une tige transversale que les humains saisissent pour incliner l’axe avant et défier les lois de l’équilibre.',
+        quote: '« Leur système nerveux corrige l’inclinaison en temps réel. »'
+      },
+      pedales: {
+        badge: 'Analyse #3 — Convertisseur cinétique',
+        title: 'Les leviers rotatifs',
+        desc: 'Deux appuis reliés par une chaîne crantée : leur propre énergie musculaire propulse directement la roue arrière.',
+        quote: '« Une ingénierie primitive en apparence, mais d’un rendement redoutable. »'
+      },
+      cadre: {
+        badge: 'Analyse #4 — Architecture',
+        title: 'Le châssis triangulaire',
+        desc: 'Un squelette métallique ultra-léger en double triangle, dépourvu de blindage mais capable de supporter un passager.',
+        quote: '« La géométrie pure remplace ici nos alliages lourds. »'
+      }
+    };
+
+    const PARTS = IS_MARTIAN ? MARTIAN_PARTS : EARTH_PARTS;
     let currentPart = 'roues';
 
     function renderPart() {
       const part = PARTS[currentPart] || PARTS.roues;
-      document.getElementById('earthPartBadge').textContent = part.badge;
-      document.getElementById('earthPartTitle').textContent = part.title;
-      document.getElementById('earthPartDesc').textContent = part.desc;
-      document.getElementById('earthPartQuote').textContent = part.quote;
+      document.getElementById('partBadge').textContent = part.badge;
+      document.getElementById('partTitle').textContent = part.title;
+      document.getElementById('partDesc').textContent = part.desc;
+      document.getElementById('partQuote').textContent = part.quote;
 
       document.querySelectorAll('.hotspot').forEach((btn) => {
         btn.setAttribute('aria-pressed', String(btn.dataset.part === currentPart));

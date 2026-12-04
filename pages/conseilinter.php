@@ -284,17 +284,7 @@ $isMartian = ($user && ($user['gender'] ?? '') === 'marsien');
                 <p class="kicker">ACCORD DE COHABITATION DURABLE</p>
                 <h1>Bâtir un avenir <em>en commun.</em></h1>
                 <p class="intro">Vingt ans après les premiers pas sur Mars, humains et Martiens unissent leurs technologies et leurs cultures pour préserver leurs deux mondes.</p>
-                <section class="messages" aria-label="Engagements communs">
-                    <div class="message">
-                        <span class="number" aria-hidden="true">01</span>
-                        <p><strong>Nettoyer l'orbite.</strong> Nos flottes conjointes recyclent désormais les anciens débris spatiaux en ressources utiles.</p>
-                    </div>
-                    <div class="message">
-                        <span class="number" aria-hidden="true">02</span>
-                        <p><strong>Cités partagées.</strong> Des dômes écologiques accueillent chercheurs, artistes et familles des deux planètes.</p>
-                    </div>
-                </section>
-                <p class="quote">« Ce que nous avions pris pour une frontière infranchissable est devenu le pont qui relie désormais deux civilisations solidaires. »</p>
+                <p class="quote">« En l’an 2045 fut inauguré le Sénat interplanétaire composé des Martiens et des Humains, et ce, jusqu’à ce qu’une nouvelle forme de vie intelligente soit découverte. L’objectif de cette nouvelle organisation est de prendre des décisions en commun et pour le bien de tous. Elle a pour volonté d’établir avec clarté les libertés et droits des deux races vis-à-vis l’une de l’autre, mais également du reste du monde. Nous espérons pouvoir partir à la découverte de nouvelles zones non explorées jusqu’à ce jour afin de continuer à nous développer. »</p>
             </article>
         <?php else: ?>
             <!-- Point de vue Martien -->
@@ -303,17 +293,7 @@ $isMartian = ($user && ($user['gender'] ?? '') === 'marsien');
                 <p class="kicker">HARMONIE ENTRE LES DEUX MONDES</p>
                 <h1>Deux peuples sous <em>les mêmes étoiles.</em></h1>
                 <p class="intro">Les visiteurs venus de la planète bleue ont appris le respect de nos terres ocres, et nos cités s'ouvrent désormais à leurs savoirs.</p>
-                <section class="messages" aria-label="Engagements martiens">
-                    <div class="message">
-                        <span class="number" aria-hidden="true">01</span>
-                        <p><strong>Un ciel retrouvé.</strong> Ensemble, nous avons dépollué l'orbite martienne et restauré la pureté de nos nuits étoilées.</p>
-                    </div>
-                    <div class="message">
-                        <span class="number" aria-hidden="true">02</span>
-                        <p><strong>Échanges culturels.</strong> Nos chants harmoniques résonnent désormais aux côtés des inventions et des récits terriens.</p>
-                    </div>
-                </section>
-                <p class="quote">« Des premiers signes tracés dans la poussière rouge est née une fraternité qui dépasse les limites de nos deux planètes. »</p>
+                <p class="quote">« L’ouverture du Sénat interplanétaire constitue à ce jour le plus bel évènement de notre civilisation. La finalité de notre amitié avec les humains a abouti à des progrès technologiques que nous n'avions même pas espérés auparavant. Grâce à l’être humain, nous réalisâmes que nous ne sommes pas la seule espèce vivante dans cet univers. Nous espérons que notre Sénat s’agrandira avec la découverte de nouvelles espèces vivantes intelligentes. Nous espérons en l’avenir et nous croyons qu’il sera radieux. »</p>
             </article>
         <?php endif; ?>
     </main>
