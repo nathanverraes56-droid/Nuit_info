@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08121e">
+    <title>Premier Dialogue — Mentions légales</title>
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-main: #08121e;
+            --bg-glow: rgba(56, 189, 248, 0.16);
+            --bg-overlay: rgba(8, 18, 30, 0.68);
+            --card-bg: rgba(13, 25, 42, 0.84);
+            --card-border: rgba(125, 211, 252, 0.24);
+            --accent: #38bdf8;
+            --accent-soft: rgba(56, 189, 248, 0.14);
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-main);
+            background-image:
+                radial-gradient(circle at 18% 15%, var(--bg-glow), transparent 45%),
+                radial-gradient(circle at 82% 85%, var(--bg-glow), transparent 50%),
+                linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+                url("../src/images/debut_de_lacomprension.png");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            line-height: 1.65;
+        }
+
+        .topbar {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            font-size: 0.95rem;
+        }
+
+        .brand-icon {
+            color: var(--accent);
+            font-size: 1.15rem;
+        }
+
+        .brand small {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .top-icons {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .auth-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.45rem 0.95rem;
+            border-radius: 999px;
+            border: 1px solid var(--card-border);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-main);
+            text-decoration: none;
+            font: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .auth-btn:hover {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+        }
+
+        .auth-btn.primary {
+            background: var(--accent);
+            color: #090d16;
+            border-color: var(--accent);
+        }
+
+        .scene {
+            flex: 1;
+            width: 100%;
+            max-width: 880px;
+            margin: 1rem auto 2.5rem;
+            padding: 0 1.5rem;
+        }
+
+        .story {
+            width: 100%;
+            padding: clamp(1.5rem, 4vw, 2.75rem);
+            border-radius: 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            margin: 0 0 0.75rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            border: 1px solid var(--card-border);
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .signal {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .kicker {
+            margin: 0 0 0.4rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0 0 1rem;
+            font-size: clamp(2rem, 4.5vw, 3rem);
+            line-height: 1.15;
+            font-weight: 800;
+        }
+
+        h1 em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .intro {
+            margin: 0 0 1.75rem;
+            font-size: 1.08rem;
+            color: var(--text-muted);
+        }
+
+        .legal-section {
+            margin-top: 1.8rem;
+            padding: 1.3rem 1.4rem;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.22);
+            border-left: 3px solid var(--accent);
+        }
+
+        .legal-section h2 {
+            margin: 0 0 0.8rem;
+            color: var(--accent);
+            font-size: 1.15rem;
+            font-weight: 750;
+        }
+
+        .legal-section p {
+            margin: 0 0 0.75rem;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .legal-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .legal-section ul {
+            margin: 0.5rem 0;
+            padding-left: 1.3rem;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .legal-section li {
+            margin-bottom: 0.4rem;
+        }
+
+        .legal-value {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .last-update {
+            margin-top: 1.8rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-style: italic;
+        }
+
+        footer {
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 1.25rem 1.5rem 1.75rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        @media (max-width: 600px) {
+            .topbar {
+                padding: 1rem;
+            }
+
+            .scene {
+                padding: 0 1rem;
+                margin-top: 0.5rem;
+            }
+
+            .story {
+                padding: 1.4rem;
+            }
+
+            .legal-section {
+                padding: 1rem;
+            }
+
+            footer {
+                padding: 1rem;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="brand" href="../index.html">
+            <span class="brand-icon" aria-hidden="true">◉</span>
+            PREMIER DIALOGUE <small>/ 2148</small>
+        </a>
+
+        <div class="top-icons">
+            <a class="auth-btn" href="../index.html">← Retour</a>
+            <a class="auth-btn" href="connexion.html">Connexion</a>
+            <a class="auth-btn primary" href="inscription.html">Créer un compte</a>
+        </div>
+    </header>
+
+    <main class="scene">
+        <article class="story">
+
+            <p class="eyebrow">
+                <span class="signal" aria-hidden="true"></span>
+                Informations / Mentions légales
+            </p>
+
+            <p class="kicker">TRANSPARENCE ET INFORMATIONS</p>
+
+            <h1>Mentions <em>légales.</em></h1>
+
+            <p class="intro">
+                Parce que toute exploration commence par la confiance,
+                découvrez les informations relatives à l'édition,
+                à l'utilisation et au fonctionnement du site Premier Dialogue.
+            </p>
+
+            <section class="legal-section">
+                <h2>01. Édition du site</h2>
+
+                <p>
+                    Le présent site, accessible à l'adresse
+                    <span class="legal-value">[URL DU SITE]</span>,
+                    est édité par :
+                </p>
+
+                <p>
+                    <span class="legal-value">[Nom et prénom ou raison sociale]</span><br>
+                    Statut juridique : [Statut]<br>
+                    Adresse : [Adresse complète]<br>
+                    Adresse e-mail : [Adresse e-mail]<br>
+                    Téléphone : [Numéro de téléphone, si applicable]
+                </p>
+
+                <p>
+                    Numéro SIRET : [Numéro SIRET, si applicable]<br>
+                    Directeur de la publication : [Nom du responsable]
+                </p>
+            </section>
+
+            <section class="legal-section">
+                <h2>02. Hébergement du site</h2>
+
+                <p>
+                    Le site Premier Dialogue est hébergé par :
+                </p>
+
+                <p>
+                    <span class="legal-value">[Nom de l'hébergeur]</span><br>
+                    Adresse : [Adresse de l'hébergeur]<br>
+                    Site internet : [URL de l'hébergeur]<br>
+                    Téléphone : [Contact de l'hébergeur, si disponible]
+                </p>
+            </section>
+
+            <section class="legal-section">
+                <h2>03. Propriété intellectuelle</h2>
+
+                <p>
+                    L'ensemble des éléments présents sur le site
+                    Premier Dialogue, notamment les textes, illustrations,
+                    graphismes, logos, éléments visuels, contenus narratifs
+                    et éléments de conception, sont protégés par les
+                    dispositions relatives à la propriété intellectuelle.
+                </p>
+
+                <p>
+                    Toute reproduction, représentation, modification,
+                    publication ou adaptation de tout ou partie des éléments
+                    du site, quel que soit le moyen ou le procédé utilisé,
+                    est interdite sans autorisation préalable de leur
+                    titulaire, sauf exceptions prévues par la loi.
+                </p>
+            </section>
+
+            <section class="legal-section">
+                <h2>04. Données personnelles</h2>
+
+                <p>
+                    Dans le cadre de son fonctionnement, le site peut être
+                    amené à collecter certaines données personnelles,
+                    notamment lors de la création d'un compte ou de
+                    l'utilisation de ses fonctionnalités.
+                </p>
+
+                <p>
+                    Les données éventuellement collectées sont utilisées
+                    uniquement pour les finalités annoncées aux utilisateurs,
+                    notamment la gestion des comptes et le fonctionnement
+                    des services proposés.
+                </p>
+
+                <p>
+                    Conformément au Règlement général sur la protection
+                    des données (RGPD) et à la réglementation applicable,
+                    les utilisateurs disposent, selon les conditions
+                    prévues par la loi, de droits d'accès, de rectification,
+                    d'effacement, de limitation et d'opposition concernant
+                    leurs données personnelles.
+                </p>
+
+                <p>
+                    Pour toute demande relative aux données personnelles,
+                    vous pouvez contacter :
+                    <span class="legal-value">[Adresse e-mail de contact]</span>.
+                </p>
+            </section>
+
+            <section class="legal-section">
+                <h2>05. Cookies et stockage local</h2>
+
+                <p>
+                    Le site peut utiliser des technologies de stockage
+                    sur le terminal de l'utilisateur, notamment des cookies
+                    ou le stockage local du navigateur (localStorage),
+                    afin d'assurer certaines fonctionnalités.
+                </p>
+
+                <p>
+                    Les modalités de collecte, de conservation et
+                    d'utilisation de ces informations dépendent des
+                    fonctionnalités effectivement mises en place sur le site.
+                </p>
+
+                <p>
+                    Lorsque cela est nécessaire, le consentement de
+                    l'utilisateur est recueilli conformément à la
+                    réglementation applicable.
+                </p>
+            </section>
+
+            <section class="legal-section">
+                <h2>06. Responsabilité</h2>
+
+                <p>
+                    L'éditeur s'efforce de fournir sur le site des
+                    informations aussi précises et à jour que possible.
+                    Toutefois, il ne saurait garantir l'exactitude,
+                    l'exhaustivité ou l'actualité permanente de
+                    l'ensemble des informations diffusées.
+                </p>
+
+                <p>
+                    L'utilisateur reconnaît utiliser le site sous sa
+                    responsabilité. L'éditeur ne pourra être tenu
+                    responsable des dommages résultant d'une mauvaise
+                    utilisation du site ou de l'impossibilité temporaire
+                    d'y accéder, dans les limites prévues par la loi.
+                </p>
+            </section>
+
+            <section class="legal-section">
+                <h2>07. Liens externes</h2>
+
+                <p>
+                    Le site peut contenir des liens vers des sites
+                    internet externes. Premier Dialogue n'exerce aucun
+                    contrôle sur ces sites et ne saurait être tenu
+                    responsable de leurs contenus, de leurs pratiques
+                    ou de leurs politiques de confidentialité.
+                </p>
+            </section>
+
+            <section class="legal-section">
+                <h2>08. Droit applicable</h2>
+
+                <p>
+                    Les présentes mentions légales sont soumises au
+                    droit français, sous réserve des dispositions
+                    impératives applicables.
+                </p>
+
+                <p>
+                    En cas de litige, les juridictions compétentes
+                    seront déterminées conformément aux règles
+                    légales en vigueur.
+                </p>
+            </section>
+
+            <p class="last-update">
+                Dernière mise à jour : 04/12/2026
+            </p>
+
+        </article>
+    </main>
+
+    <footer>
+        <span>MENTIONS LÉGALES</span>
+    </footer>
+</body>
+</html>
