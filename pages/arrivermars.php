@@ -1,17 +1,18 @@
+<?php
+session_start();
+$user =$_SESSION['user'] ?? null;
+$isMartian = ($user && ($user['gender'] ?? '') === 'marsien');
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#08121e">
-    <title>Mission Orbite — Point de vue terrien</title>
+    <title><?= $isMartian ? 'Rencontre sur Mars — Point de vue martien' : 'Rencontre sur Mars — Point de vue humain' ?></title>
     <style>
         *, *::before, *::after {
             box-sizing: border-box;
-        }
-
-        [hidden] {
-            display: none !important;
         }
 
         :root {
@@ -47,7 +48,7 @@
                 radial-gradient(circle at 18% 15%, var(--bg-glow), transparent 45%),
                 radial-gradient(circle at 82% 85%, var(--bg-glow), transparent 50%),
                 linear-gradient(var(--bg-overlay), var(--bg-overlay)),
-                url("../src/images/espace.png");
+                url("../src/images/mars-premier-pas.png");
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -196,42 +197,6 @@
             color: var(--text-muted);
         }
 
-        .messages {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1rem;
-            margin-bottom: 1.75rem;
-        }
-
-        @media (max-width: 680px) {
-            .messages {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .message {
-            padding: 1.1rem 1.2rem;
-            border-radius: 14px;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            display: flex;
-            flex-direction: column;
-            gap: 0.45rem;
-        }
-
-        .message .number {
-            font-size: 0.78rem;
-            font-weight: 800;
-            letter-spacing: 0.1em;
-            color: var(--accent);
-        }
-
-        .message p {
-            margin: 0;
-            font-size: 0.95rem;
-            color: var(--text-main);
-        }
-
         .quote {
             margin: 0;
             padding: 1.2rem 1.35rem;
@@ -258,78 +223,48 @@
         }
     </style>
 </head>
-<body class="terrien">
+<body class="<?= $isMartian ? 'martien' : 'terrien' ?>">
     <header class="topbar">
-        <a class="brand" href="../index.html"><span class="brand-icon" aria-hidden="true">◉</span> MISSION ORBITE <small> / 2148</small></a>
+        <a class="brand" href="../index.php"><span class="brand-icon" aria-hidden="true">◉</span> RENCONTRE SUR MARS <small> / 2148</small></a>
         <div class="top-icons">
-            <a class="auth-btn" href="../index.html">← Retour</a>
-            <a class="auth-btn" href="connexion.html">Connexion</a>
-            <a class="auth-btn primary" href="inscription.html">Créer un compte</a>
+            <a class="auth-btn" href="../index.php">← Retour</a>
+            <?php if ($user): ?>
+                <span class="auth-btn" style="cursor: default;">
+                    <?= $isMartian ? '👽' : '👨‍🚀' ?> <?= htmlspecialchars($user['name']) ?>
+                </span>
+                <a class="auth-btn primary" href="deconnexion.php">Déconnexion</a>
+            <?php else: ?>
+                <a class="auth-btn" href="connexion.php">Connexion</a>
+                <a class="auth-btn primary" href="inscription.php">Créer un compte</a>
+            <?php endif; ?>
         </div>
     </header>
 
     <main class="scene">
-        <!-- Point de vue Terrien -->
-        <article class="story" id="storyTerrien">
-            <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Transmission 01 / Terre</p>
-            <p class="kicker">COMMUNIQUÉ DE L'AGENCE ORBITALE</p>
-            <h1 class="advance">Un avenir <em>plus propre.</em></h1>
-            <p class="intro advance">Notre nouvelle avancée technologique va enfin libérer de l’espace sur Terre. Grâce au programme Orbite, nos déchets les plus encombrants prennent désormais la direction de l’espace.</p>
-            <section class="messages" aria-label="Extraits du communiqué">
-                <div class="message">
-                    <span class="number" aria-hidden="true">01</span>
-                    <p class="advance"><strong>Plus de place pour vivre.</strong> Nos décharges pourront laisser place à des espaces verts et à de nouvelles habitations.</p>
-                </div>
-                <div class="message">
-                    <span class="number" aria-hidden="true">02</span>
-                    <p class="advance"><strong>Un horizon sans limites.</strong> L’univers est immense. Pourquoi encombrer notre planète quand nous pouvons envoyer nos déchets ailleurs ?</p>
-                </div>
-            </section>
-            <p class="quote advance">« En raison de la hausse continue de sa population, l’être humain doit en permanence innover pour satisfaire ses besoins. De plus, ce dernier produit un nombre immense de déchets, un nombre devenu tout bonnement ingérable depuis que notre chère espèce a dépassé les 13 milliards de représentants en l’an 2035. Face aux traités internationaux interdisant la combustion massive des débris, l’ONU décide d’adopter une toute nouvelle méthode : le largage massif d’ordures non organiques dans l’infinité de l’espace… »</p>
-        </article>
-
-        <!-- Point de vue Martien -->
-        <article class="story" id="storyMartien" hidden>
-            <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Transmission 02 / Mars</p>
-            <p class="kicker">SIGNAL INTERCEPTÉ — TRADUCTION PARTIELLE</p>
-            <h1 class="advance">Mais... <em>qu’est-ce que c’est ?</em></h1>
-            <p class="intro advance">Depuis plusieurs cycles, d’étranges objets venus de la planète bleue traversent notre ciel. Nous pensions à des messages de paix. Ce ne sont que leurs déchets !</p>
-            <section class="messages" aria-label="Extraits de la transmission martienne">
-                <div class="message">
-                    <span class="number" aria-hidden="true">01</span>
-                    <p class="advance"><strong>Notre ciel n’est pas une poubelle.</strong> Ces conteneurs menacent nos satellites et pourraient un jour s’écraser sur nos terres.</p>
-                </div>
-                <div class="message">
-                    <span class="number" aria-hidden="true">02</span>
-                    <p class="advance"><strong>Quelle drôle d’espèce.</strong> Ils appellent cela une avancée ? Ils ne font que déplacer leur problème vers un autre monde.</p>
-                </div>
-            </section>
-            <p class="quote advance">« En l’an de grâce 213 après Grudor, premier Martien doté d’intelligence, nous commençâmes à observer de drôles d’objets flottant aux alentours de notre bien-aimée planète. Nous crûmes dans un premier temps que cet événement ne durerait pas, mais après un an (environ 687 jours terrestres), nous fûmes forcés de constater que non seulement les objets étaient toujours présents, mais qu’en plus leur fréquence ne cessait de croître !
-Nous n’apprîmes que bien plus tard que c’était l’œuvre d’une autre espèce : les Homo sapiens. »</p>
-        </article>
+        <?php if (!$isMartian): ?>
+            <!-- Point de vue Humain -->
+            <article class="story" id="storyHumain">
+                <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Journal de bord / Point de vue Humain</p>
+                <p class="kicker">PREMIER PAS SUR LA PLANÈTE ROUGE</p>
+                <h1>Une rencontre <em>inattendue.</em></h1>
+                <p class="intro">Après avoir exploré l'entièreté de sa planète puis posé le pied sur la Lune, l'humanité tourne son regard vers Mars.</p>
+                <p class="quote">« L’humain adore l’aventure, c’est dans son ADN. Il ne peut s’empêcher de se poser des questions, d’y réfléchir, de concevoir ou de construire. C’est donc tout naturellement qu’après avoir exploré l’entièreté de sa planète, il partit en quête de découvertes dans l’immensité de l’espace. Il choisit dans un premier temps la Lune, puis, quelques décennies plus tard, c’est vers Mars que se tourna son intérêt. Alors que Rufus James pensait être le premier être vivant à poser ses pieds sur la planète Rouge, il fut stupéfait de tomber nez à nez avec une toute nouvelle forme de vie ! »</p>
+            </article>
+        <?php else: ?>
+            <!-- Point de vue Martien -->
+            <article class="story" id="storyMartien">
+                <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Chronique du Cratère / Point de vue Martien</p>
+                <p class="kicker">OBSERVATION DE L'ATTERRISSAGE</p>
+                <h1>Un visiteur <em>venu du ciel.</em></h1>
+                <p class="intro">Depuis nos plaines d'ocre, nous observions depuis des millénaires les lumières bleues de la Terre jusqu'au jour où le silence du cratère fut brisé.</p>
+                <p class="quote">« Cela fait des millénaires que nous observons les lumières bleues de la Terre depuis nos plaines d'ocre. Quand cet engin métallique a brisé le silence du cratère et qu'une créature en scaphandre blanc a posé son premier pas sur notre sol, nous sommes sortis de l'ombre pour observer ce visiteur venu du ciel. »</p>
+            </article>
+        <?php endif; ?>
     </main>
 
-    <footer><span>MISSION ORBITE — RÉCIT DE SCIENCE-FICTION</span><span id="footerIndex">01 / 02</span></footer>
-
-    <script src="../src/js/script.js"></script>
-    <script>
-    (function () {
-        const USER_STORAGE_KEY = 'casino_mars_user_v1';
-        let user = null;
-        try {
-            user = JSON.parse(localStorage.getItem(USER_STORAGE_KEY)) || null;
-        } catch (e) {}
-
-        const isMartian = Boolean(user && user.gender === 'marsien');
-        document.body.className = isMartian ? 'martien' : 'terrien';
-        document.title = isMartian
-            ? 'Mission Orbite — Point de vue martien'
-            : 'Mission Orbite — Point de vue terrien';
-
-        document.getElementById('storyTerrien').hidden = isMartian;
-        document.getElementById('storyMartien').hidden = !isMartian;
-        document.getElementById('footerIndex').textContent = isMartian ? '02 / 02' : '01 / 02';
-    })();
-    </script>
+    <footer>
+        <span>RENCONTRE SUR MARS — RÉCIT DE SCIENCE-FICTION</span>
+        <span><?= $isMartian ? '02 / 02' : '01 / 02' ?></span>
+    </footer>
 </body>
 </html>

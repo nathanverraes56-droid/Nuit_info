@@ -119,3 +119,34 @@ footer{text-align:center;margin-top:24px;color:#bda77c;font: .65rem Arial,sans-s
 }
 @media(max-width:420px){.cards{grid-template-columns:1fr}.polaroid{max-width:230px}}
 @media(prefers-reduced-motion:reduce){.polaroid{transition:none}}
+
+.brand,
+.brand:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f5ebd6;
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.brand:hover {
+  color: #f3d486;
+  transform: translateY(-1px);
+}
+
+.brand-icon {
+  color: #e5c474;
+  font-size: 1.15rem;
+}
+
+.brand small {
+  color: #d4af37;
+  font-weight: 600;
+  font-size: 0.85em;
+}

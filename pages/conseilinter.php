@@ -1,17 +1,18 @@
+<?php
+session_start();
+$user = $_SESSION['user'] ?? null;
+$isMartian = ($user && ($user['gender'] ?? '') === 'marsien');
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#08121e">
-    <title>Vivons ensemble — Point de vue terrien</title>
+    <title><?= $isMartian ? 'Vivons ensemble — Point de vue martien' : 'Vivons ensemble — Point de vue terrien' ?></title>
     <style>
         *, *::before, *::after {
             box-sizing: border-box;
-        }
-
-        [hidden] {
-            display: none !important;
         }
 
         :root {
@@ -258,77 +259,68 @@
         }
     </style>
 </head>
-<body class="terrien">
+<body class="<?= $isMartian ? 'martien' : 'terrien' ?>">
     <header class="topbar">
-        <a class="brand" href="../index.html"><span class="brand-icon" aria-hidden="true">◉</span> VIVONS ENSEMBLE <small> / 2148</small></a>
+        <a class="brand" href="../index.php"><span class="brand-icon" aria-hidden="true">◉</span> VIVONS ENSEMBLE <small> / 2148</small></a>
         <div class="top-icons">
-            <a class="auth-btn" href="../index.html">← Retour</a>
-            <a class="auth-btn" href="connexion.html">Connexion</a>
-            <a class="auth-btn primary" href="inscription.html">Créer un compte</a>
+            <a class="auth-btn" href="../index.php">← Retour</a>
+            <?php if ($user): ?>
+                <span class="auth-btn" style="cursor: default;">
+                    <?= $isMartian ? '👽' : '👨‍🚀' ?> <?= htmlspecialchars($user['name']) ?>
+                </span>
+                <a class="auth-btn primary" href="deconnexion.php">Déconnexion</a>
+            <?php else: ?>
+                <a class="auth-btn" href="connexion.php">Connexion</a>
+                <a class="auth-btn primary" href="inscription.php">Créer un compte</a>
+            <?php endif; ?>
         </div>
     </header>
 
     <main class="scene">
-        <!-- Point de vue Terrien -->
-        <article class="story" id="ensembleTerrien">
-            <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Alliance Interplanétaire / Terre</p>
-            <p class="kicker">ACCORD DE COHABITATION DURABLE</p>
-            <h1>Bâtir un avenir <em>en commun.</em></h1>
-            <p class="intro">Vingt ans après les premiers pas sur Mars, humains et Martiens unissent leurs technologies et leurs cultures pour préserver leurs deux mondes.</p>
-            <section class="messages" aria-label="Engagements communs">
-                <div class="message">
-                    <span class="number" aria-hidden="true">01</span>
-                    <p><strong>Nettoyer l'orbite.</strong> Nos flottes conjointes recyclent désormais les anciens débris spatiaux en ressources utiles.</p>
-                </div>
-                <div class="message">
-                    <span class="number" aria-hidden="true">02</span>
-                    <p><strong>Cités partagées.</strong> Des dômes écologiques accueillent chercheurs, artistes et familles des deux planètes.</p>
-                </div>
-            </section>
-            <p class="quote">« Ce que nous avions pris pour une frontière infranchissable est devenu le pont qui relie désormais deux civilisations solidaires. »</p>
-        </article>
-
-        <!-- Point de vue Martien -->
-        <article class="story" id="ensembleMartien" hidden>
-            <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Conseil des Cratères / Mars</p>
-            <p class="kicker">HARMONIE ENTRE LES DEUX MONDES</p>
-            <h1>Deux peuples sous <em>les mêmes étoiles.</em></h1>
-            <p class="intro">Les visiteurs venus de la planète bleue ont appris le respect de nos terres ocres, et nos cités s'ouvrent désormais à leurs savoirs.</p>
-            <section class="messages" aria-label="Engagements martiens">
-                <div class="message">
-                    <span class="number" aria-hidden="true">01</span>
-                    <p><strong>Un ciel retrouvé.</strong> Ensemble, nous avons dépollué l'orbite martienne et restauré la pureté de nos nuits étoilées.</p>
-                </div>
-                <div class="message">
-                    <span class="number" aria-hidden="true">02</span>
-                    <p><strong>Échanges culturels.</strong> Nos chants harmoniques résonnent désormais aux côtés des inventions et des récits terriens.</p>
-                </div>
-            </section>
-            <p class="quote">« Des premiers signes tracés dans la poussière rouge est née une fraternité qui dépasse les limites de nos deux planètes. »</p>
-        </article>
+        <?php if (!$isMartian): ?>
+            <!-- Point de vue Terrien -->
+            <article class="story" id="ensembleTerrien">
+                <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Alliance Interplanétaire / Terre</p>
+                <p class="kicker">ACCORD DE COHABITATION DURABLE</p>
+                <h1>Bâtir un avenir <em>en commun.</em></h1>
+                <p class="intro">Vingt ans après les premiers pas sur Mars, humains et Martiens unissent leurs technologies et leurs cultures pour préserver leurs deux mondes.</p>
+                <section class="messages" aria-label="Engagements communs">
+                    <div class="message">
+                        <span class="number" aria-hidden="true">01</span>
+                        <p><strong>Nettoyer l'orbite.</strong> Nos flottes conjointes recyclent désormais les anciens débris spatiaux en ressources utiles.</p>
+                    </div>
+                    <div class="message">
+                        <span class="number" aria-hidden="true">02</span>
+                        <p><strong>Cités partagées.</strong> Des dômes écologiques accueillent chercheurs, artistes et familles des deux planètes.</p>
+                    </div>
+                </section>
+                <p class="quote">« Ce que nous avions pris pour une frontière infranchissable est devenu le pont qui relie désormais deux civilisations solidaires. »</p>
+            </article>
+        <?php else: ?>
+            <!-- Point de vue Martien -->
+            <article class="story" id="ensembleMartien">
+                <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Conseil des Cratères / Mars</p>
+                <p class="kicker">HARMONIE ENTRE LES DEUX MONDES</p>
+                <h1>Deux peuples sous <em>les mêmes étoiles.</em></h1>
+                <p class="intro">Les visiteurs venus de la planète bleue ont appris le respect de nos terres ocres, et nos cités s'ouvrent désormais à leurs savoirs.</p>
+                <section class="messages" aria-label="Engagements martiens">
+                    <div class="message">
+                        <span class="number" aria-hidden="true">01</span>
+                        <p><strong>Un ciel retrouvé.</strong> Ensemble, nous avons dépollué l'orbite martienne et restauré la pureté de nos nuits étoilées.</p>
+                    </div>
+                    <div class="message">
+                        <span class="number" aria-hidden="true">02</span>
+                        <p><strong>Échanges culturels.</strong> Nos chants harmoniques résonnent désormais aux côtés des inventions et des récits terriens.</p>
+                    </div>
+                </section>
+                <p class="quote">« Des premiers signes tracés dans la poussière rouge est née une fraternité qui dépasse les limites de nos deux planètes. »</p>
+            </article>
+        <?php endif; ?>
     </main>
 
-    <footer><span>VIVONS ENSEMBLE — RÉCIT DE SCIENCE-FICTION</span><span id="footerIndex">01 / 02</span></footer>
-
-    <script src="../src/js/script.js"></script>
-    <script>
-    (function () {
-        const USER_STORAGE_KEY = 'casino_mars_user_v1';
-        let user = null;
-        try {
-            user = JSON.parse(localStorage.getItem(USER_STORAGE_KEY)) || null;
-        } catch (e) {}
-
-        const isMartian = Boolean(user && user.gender === 'marsien');
-        document.body.className = isMartian ? 'martien' : 'terrien';
-        document.title = isMartian
-            ? 'Vivons ensemble — Point de vue martien'
-            : 'Vivons ensemble — Point de vue terrien';
-
-        document.getElementById('ensembleTerrien').hidden = isMartian;
-        document.getElementById('ensembleMartien').hidden = !isMartian;
-        document.getElementById('footerIndex').textContent = isMartian ? '02 / 02' : '01 / 02';
-    })();
-    </script>
+    <footer>
+        <span>VIVONS ENSEMBLE — RÉCIT DE SCIENCE-FICTION</span>
+        <span><?= $isMartian ? '02 / 02' : '01 / 02' ?></span>
+    </footer>
 </body>
 </html>

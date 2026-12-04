@@ -1,16 +1,17 @@
+<?php
+session_start();
+$user = $_SESSION['user'] ?? null;
+$isMartian = ($user && ($user['gender'] ?? '') === 'marsien');
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mission Vélo - Point de vue Terrien</title>
+  <title><?= $isMartian ? 'Mission Vélo - Point de vue Martien' : 'Mission Vélo - Point de vue Terrien' ?></title>
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
-    }
-
-    [hidden] {
-      display: none !important;
     }
 
     :root {
@@ -105,7 +106,8 @@
       border-color: var(--accent);
     }
 
-    .top-icons .auth-btn.primary {
+    .top-icons .auth-btn.primary,
+    .top-icons .switch-btn.primary {
       background: var(--accent);
       color: #0b1215;
       border-color: var(--accent);
@@ -202,91 +204,78 @@
     }
   </style>
 </head>
-<body class="theme-earth">
+<body class="<?= $isMartian ? 'theme-mars' : 'theme-earth' ?>">
   <header class="topbar">
-    <a class="brand" href="../index.html" style="text-decoration: none;">Mission Vélo</a>
+    <a class="brand" href="../index.php" style="text-decoration: none;">Mission Vélo</a>
     <nav class="top-icons" aria-label="Navigation">
-      <a class="switch-btn" href="../index.html">← Retour</a>
-      <a class="switch-btn" href="connexion.html">Connexion</a>
-      <a class="switch-btn" href="inscription.html">Créer un compte</a>
+      <a class="switch-btn" href="../index.php">← Retour</a>
+      <?php if ($user): ?>
+        <span class="switch-btn" style="cursor: default;">
+          <?= $isMartian ? '👽' : '👨‍🚀' ?> <?= htmlspecialchars($user['name']) ?>
+        </span>
+        <a class="switch-btn primary" href="deconnexion.php">Déconnexion</a>
+      <?php else: ?>
+        <a class="switch-btn" href="connexion.php">Connexion</a>
+        <a class="switch-btn primary" href="inscription.php">Créer un compte</a>
+      <?php endif; ?>
     </nav>
   </header>
 
   <main class="scene">
-    <!-- Point de vue Terrien -->
-    <section class="panel earth-panel advance" id="veloTerrien1">
-      <p class="eyebrow">Innovation terrestre</p>
-      <h1>Le premier vélo présenté à Mars.</h1>
-      <p>
-        Après avoir conquis les routes de la Terre, nous apportons maintenant notre mobilité douce jusqu'aux plaines martiennes.
-        Léger, robuste et sans émission, ce vélo incarne une nouvelle manière de se déplacer, même au bout du système solaire.
-      </p>
-      <p>
-        Pour nous, c'est une avancée symbolique : moins de carburant, plus d'autonomie, et une démonstration élégante du savoir-faire humain.
-      </p>
-      <blockquote>
-        « Une invention simple, durable et universelle. Même Mars mérite son premier coup de pédale. »
-      </blockquote>
-    </section>
+    <?php if (!$isMartian): ?>
+      <!-- Point de vue Terrien -->
+      <section class="panel earth-panel advance" id="veloTerrien1">
+        <p class="eyebrow">Innovation terrestre</p>
+        <h1>Le premier vélo présenté à Mars.</h1>
+        <p>
+          Après avoir conquis les routes de la Terre, nous apportons maintenant notre mobilité douce jusqu'aux plaines martiennes.
+          Léger, robuste et sans émission, ce vélo incarne une nouvelle manière de se déplacer, même au bout du système solaire.
+        </p>
+        <p>
+          Pour nous, c'est une avancée symbolique : moins de carburant, plus d'autonomie, et une démonstration élégante du savoir-faire humain.
+        </p>
+        <blockquote>
+          « Une invention simple, durable et universelle. Même Mars mérite son premier coup de pédale. »
+        </blockquote>
+      </section>
 
-    <section class="panel features advance" id="veloTerrien2">
-      <h2>Pourquoi ce vélo ?</h2>
-      <ul>
-        <li>Transport individuel simple et fiable</li>
-        <li>Énergie 100 % musculaire</li>
-        <li>Entretien limité et mécanique accessible</li>
-        <li>Symbole d'échange entre civilisations</li>
-      </ul>
-    </section>
+      <section class="panel features advance" id="veloTerrien2">
+        <h2>Pourquoi ce vélo ?</h2>
+        <ul>
+          <li>Transport individuel simple et fiable</li>
+          <li>Énergie 100 % musculaire</li>
+          <li>Entretien limité et mécanique accessible</li>
+          <li>Symbole d'échange entre civilisations</li>
+        </ul>
+      </section>
+    <?php else: ?>
+      <!-- Point de vue Martien -->
+      <section class="panel martian-panel advance" id="veloMartien1">
+        <p class="eyebrow">Observation martienne</p>
+        <h1>Mais... ils veulent vraiment rouler là-dessus ?</h1>
+        <p>
+          Les humains ont atterri dans notre désert rouge pour nous présenter une étrange machine à deux roues.
+          Ils semblent très fiers. Ils la montrent comme si elle allait changer notre monde.
+        </p>
+        <p>
+          Nous hésitons entre l'admiration, la curiosité... et une grande confusion cosmique.
+          Faut-il s'asseoir dessus ? La pousser ? La vénérer ?
+        </p>
+        <blockquote>
+          « Ils traversent l'espace pendant des mois... pour nous offrir un objet qui avance avec leurs jambes. Fascinant. »
+        </blockquote>
+      </section>
 
-    <!-- Point de vue Martien -->
-    <section class="panel martian-panel advance" id="veloMartien1" hidden>
-      <p class="eyebrow">Observation martienne</p>
-      <h1>Mais... ils veulent vraiment rouler là-dessus ?</h1>
-      <p>
-        Les humains ont atterri dans notre désert rouge pour nous présenter une étrange machine à deux roues.
-        Ils semblent très fiers. Ils la montrent comme si elle allait changer notre monde.
-      </p>
-      <p>
-        Nous hésitons entre l'admiration, la curiosité... et une grande confusion cosmique.
-        Faut-il s'asseoir dessus ? La pousser ? La vénérer ?
-      </p>
-      <blockquote>
-        « Ils traversent l'espace pendant des mois... pour nous offrir un objet qui avance avec leurs jambes. Fascinant. »
-      </blockquote>
-    </section>
-
-    <section class="panel reactions advance" id="veloMartien2" hidden>
-      <h2>Hypothèses martiennes</h2>
-      <ul>
-        <li>Outil rituel terrien de prestige</li>
-        <li>Créature métallique apprivoisée</li>
-        <li>Machine d'entraînement pour astronautes</li>
-        <li>Dispositif mystérieux mais plutôt stylé</li>
-      </ul>
-    </section>
+      <section class="panel reactions advance" id="veloMartien2">
+        <h2>Hypothèses martiennes</h2>
+        <ul>
+          <li>Outil rituel terrien de prestige</li>
+          <li>Créature métallique apprivoisée</li>
+          <li>Machine d'entraînement pour astronautes</li>
+          <li>Dispositif mystérieux mais plutôt stylé</li>
+        </ul>
+      </section>
+    <?php endif; ?>
   </main>
-
-  <script src="../src/js/script.js"></script>
-  <script>
-  (function () {
-    const USER_STORAGE_KEY = 'casino_mars_user_v1';
-    let user = null;
-    try {
-      user = JSON.parse(localStorage.getItem(USER_STORAGE_KEY)) || null;
-    } catch (e) {}
-
-    const isMartian = Boolean(user && user.gender === 'marsien');
-    document.body.className = isMartian ? 'theme-mars' : 'theme-earth';
-    document.title = isMartian
-      ? 'Mission Vélo - Point de vue Martien'
-      : 'Mission Vélo - Point de vue Terrien';
-
-    document.getElementById('veloTerrien1').hidden = isMartian;
-    document.getElementById('veloTerrien2').hidden = isMartian;
-    document.getElementById('veloMartien1').hidden = !isMartian;
-    document.getElementById('veloMartien2').hidden = !isMartian;
-  })();
-  </script>
 </body>
 </html>

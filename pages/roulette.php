@@ -1,3 +1,44 @@
+<?php
+session_start();
+require_once __DIR__ . '/../src/php/db.php';
+
+// Sauvegarde automatique du solde en base MariaDB (appelé en AJAX par le jeu)
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    header('Content-Type: application/json; charset=utf-8');
+    if (!isset($_SESSION['user']['id'])) {
+        echo json_encode(['ok' => false, 'error' => 'Non connecté']);
+        exit;
+    }
+
+    $data = json_decode(file_get_contents('php://input'), true);
+    if (isset($data['balance']) && is_numeric($data['balance'])) {
+        $newBalance = max(0, (int)$data['balance']);
+        $stmt = $pdo->prepare('UPDATE users SET balance = ? WHERE id = ?');
+        $stmt->execute([$newBalance, $_SESSION['user']['id']]);
+        $_SESSION['user']['balance'] = $newBalance;
+        echo json_encode(['ok' => true, 'balance' => $newBalance]);
+        exit;
+    }
+
+    echo json_encode(['ok' => false]);
+    exit;
+}
+
+// Synchronisation du solde réel depuis MariaDB au chargement de la page
+$user = $_SESSION['user'] ?? null;
+if ($user && isset($user['id'])) {
+    $stmt = $pdo->prepare('SELECT id, name, email, gender, balance FROM users WHERE id = ? LIMIT 1');
+    $stmt->execute([$user['id']]);
+    $dbUser = $stmt->fetch();
+    if ($dbUser) {
+        $dbUser['balance'] = (int)$dbUser['balance'];
+        $_SESSION['user'] = $dbUser;
+        $user = $dbUser;
+    }
+}
+
+$isMartian = ($user && ($user['gender'] ?? '') === 'marsien');
+?>
 <!doctype html>
 <html lang="fr">
 <head>
@@ -320,11 +361,18 @@
 <body class="roulette-page">
 <main class="board">
  <header>
-  <a href="../index.html" class="heading">Roulette VIP</a>
+  <a href="../index.php" class="heading">Roulette VIP</a>
   <div class="top-icons" id="topNavIcons">
-   <a class="auth-btn" href="../index.html">← Tableau</a>
-   <a class="auth-btn" href="connexion.html" id="navLoginBtn">Connexion</a>
-   <a class="auth-btn primary" href="inscription.html" id="navRegisterBtn">Créer un compte</a>
+   <a class="auth-btn" href="../index.php">← Tableau</a>
+   <?php if ($user): ?>
+    <span class="auth-btn" style="cursor: default;">
+     <?= $isMartian ? '👽' : '👨‍🚀' ?> <?= htmlspecialchars($user['name']) ?>
+    </span>
+    <a class="auth-btn primary" href="deconnexion.php">Déconnexion</a>
+   <?php else: ?>
+    <a class="auth-btn" href="connexion.php">Connexion</a>
+    <a class="auth-btn primary" href="inscription.php">Créer un compte</a>
+   <?php endif; ?>
   </div>
  </header>
  <p class="intro">FAITES VOS JEUX · Roulette Européenne (Clic gauche : miser · Clic droit : retirer)</p>
@@ -397,55 +445,8 @@
  <footer>Une expérience à découvrir · Depuis la table</footer>
 </main>
 
-<div class="auth-overlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
- <section class="auth-panel">
-  <button class="auth-close" type="button" aria-label="Fermer" id="authClose">×</button>
-  <h2 id="authTitle">Bienvenue à la table</h2>
-  <p class="sub" id="authSubtitle">Connectez-vous pour retrouver votre espace.</p>
-  <div class="auth-tabs" role="tablist" aria-label="Compte">
-   <button type="button" id="loginTab" role="tab" aria-selected="true">Connexion</button>
-   <button type="button" id="registerTab" role="tab" aria-selected="false">Créer un compte</button>
-  </div>
-  <form class="auth-form" id="loginForm">
-   <label>Adresse e-mail
-    <input type="email" name="email" placeholder="vous@exemple.fr" autocomplete="email" required>
-   </label>
-   <label>Mot de passe
-    <input type="password" name="password" placeholder="Votre mot de passe" autocomplete="current-password" required>
-   </label>
-   <button class="auth-submit" type="submit">Entrer dans le casino</button>
-   <p class="auth-message" aria-live="polite"></p>
-  </form>
-  <form class="auth-form" id="registerForm" hidden>
-   <label>Nom
-    <input type="text" name="name" placeholder="Votre nom" autocomplete="name" required minlength="2">
-   </label>
-   <label>Adresse e-mail
-    <input type="email" name="email" placeholder="vous@exemple.fr" autocomplete="email" required>
-   </label>
-   <label>Mot de passe
-    <input type="password" name="password" placeholder="8 caractères minimum" autocomplete="new-password" required minlength="8">
-   </label>
-   <label>Genre
-    <select name="gender" required>
-     <option value="" selected disabled>Choisissez une option</option>
-     <option value="homme">Homme</option>
-     <option value="femme">Femme</option>
-     <option value="marsien">Marsien</option>
-    </select>
-   </label>
-   <button class="auth-submit" type="submit">Créer mon compte</button>
-   <p class="auth-message" aria-live="polite"></p>
-  </form>
- </section>
-</div>
-
-<script src="../src/js/script.js"></script>
 <script>
 (function () {
-  const USERS_DB_KEY = 'casino_mars_users_db_v1';
-  const CURRENT_USER_KEY = 'casino_mars_user_v1';
-
   const WHEEL_NUMBERS = [
     0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13, 36, 11, 30, 8, 23, 10,
     5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26
@@ -453,7 +454,7 @@
   const RED_NUMBERS = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
   const ARC = (2 * Math.PI) / WHEEL_NUMBERS.length;
 
-  let currentUser = null;
+  let currentUser = <?= json_encode($user, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>;
   let balance = 1000;
   let selectedChip = 5;
   let bets = new Map();
@@ -478,12 +479,6 @@
   const refillBtn = document.getElementById('refillBtn');
 
   function loadSession() {
-    try {
-      currentUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY)) || null;
-    } catch (e) {
-      currentUser = null;
-    }
-
     if (currentUser && currentUser.name) {
       balance = typeof currentUser.balance === 'number' ? currentUser.balance : 1000;
       const camp = currentUser.gender === 'marsien' ? '👽 Martien' : '👨‍🚀 Humain';
@@ -498,15 +493,12 @@
   function saveBalance() {
     if (!currentUser) return;
     currentUser.balance = balance;
-    try {
-      localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(currentUser));
-      const users = JSON.parse(localStorage.getItem(USERS_DB_KEY)) || [];
-      const idx = users.findIndex(u => u.email === currentUser.email);
-      if (idx !== -1) {
-        users[idx].balance = balance;
-        localStorage.setItem(USERS_DB_KEY, JSON.stringify(users));
-      }
-    } catch (e) {}
+    fetch('roulette.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ balance })
+    }).catch(() => {});
   }
 
   function getTotalBet() {
@@ -615,7 +607,7 @@
 
     ctx.clearRect(0, 0, w, h);
 
-    // Cadre bois / or (avec marge pour ne pas être coupé par le bord du canvas)
+    // Cadre bois / or
     ctx.beginPath();
     ctx.arc(cx, cy, outerR + 12, 0, Math.PI * 2);
     ctx.fillStyle = '#3b2313';
@@ -855,3 +847,4 @@
 </script>
 </body>
 </html>
+```[cite: 44]

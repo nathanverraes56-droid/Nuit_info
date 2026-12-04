@@ -1,17 +1,18 @@
+<?php
+session_start();
+$user = $_SESSION['user'] ?? null;
+$isMartian = ($user && ($user['gender'] ?? '') === 'marsien');
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#08121e">
-    <title>Premier Dialogue — Point de vue humain</title>
+    <title><?= $isMartian ? 'Mission Orbite — Point de vue martien' : 'Mission Orbite — Point de vue terrien' ?></title>
     <style>
         *, *::before, *::after {
             box-sizing: border-box;
-        }
-
-        [hidden] {
-            display: none !important;
         }
 
         :root {
@@ -47,7 +48,7 @@
                 radial-gradient(circle at 18% 15%, var(--bg-glow), transparent 45%),
                 radial-gradient(circle at 82% 85%, var(--bg-glow), transparent 50%),
                 linear-gradient(var(--bg-overlay), var(--bg-overlay)),
-                url("../src/images/debut_de_lacommunication.png");
+                url("../src/images/espace.png");
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -196,6 +197,42 @@
             color: var(--text-muted);
         }
 
+        .messages {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+        }
+
+        @media (max-width: 680px) {
+            .messages {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .message {
+            padding: 1.1rem 1.2rem;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .message .number {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+        }
+
+        .message p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
         .quote {
             margin: 0;
             padding: 1.2rem 1.35rem;
@@ -222,57 +259,69 @@
         }
     </style>
 </head>
-<body class="terrien">
+<body class="<?= $isMartian ? 'martien' : 'terrien' ?>">
     <header class="topbar">
-        <a class="brand" href="../index.html"><span class="brand-icon" aria-hidden="true">◉</span> PREMIER DIALOGUE <small> / 2148</small></a>
+        <a class="brand" href="../index.php"><span class="brand-icon" aria-hidden="true">◉</span> MISSION ORBITE <small> / 2148</small></a>
         <div class="top-icons">
-            <a class="auth-btn" href="../index.html">← Retour</a>
-            <a class="auth-btn" href="connexion.html">Connexion</a>
-            <a class="auth-btn primary" href="inscription.html">Créer un compte</a>
+            <a class="auth-btn" href="../index.php">← Retour</a>
+            <?php if ($user): ?>
+                <span class="auth-btn" style="cursor: default;">
+                    <?= $isMartian ? '👽' : '👨‍🚀' ?> <?= htmlspecialchars($user['name']) ?>
+                </span>
+                <a class="auth-btn primary" href="deconnexion.php">Déconnexion</a>
+            <?php else: ?>
+                <a class="auth-btn" href="connexion.php">Connexion</a>
+                <a class="auth-btn primary" href="inscription.php">Créer un compte</a>
+            <?php endif; ?>
         </div>
     </header>
 
     <main class="scene">
-        <!-- Point de vue Humain -->
-        <article class="story" id="dialogueHumain">
-            <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Journal de bord / Point de vue Humain</p>
-            <p class="kicker">DÉCHIFFRER L'INCONNU</p>
-            <h1>Apprendre à <em>se comprendre.</em></h1>
-            <p class="intro">Sans alphabet commun ni traducteur capable de décoder leurs signaux, la poussière rouge devient notre premier support d'échange.</p>
-            <p class="quote">« Passé le choc de la rencontre, Rufus James comprit rapidement que l'exploration ne faisait que commencer : il fallait désormais apprendre à se comprendre. Sans alphabet commun ni traducteur capable de décoder leurs signaux, il s'agenouilla dans la poussière rouge et traça des formes simples — les orbites du système solaire, des suites mathématiques et les contours de la Terre et de Mars — en associant chaque geste à un mot prononcé lentement. Peu à peu, à force de patience et de signes partagés dans le sable ocre, les premières bases d'un langage commun virent le jour. »</p>
-        </article>
-
-        <!-- Point de vue Martien -->
-        <article class="story" id="dialogueMartien" hidden>
-            <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Chronique du Cratère / Point de vue Martien</p>
-            <p class="kicker">PREMIERS SIGNES PARTAGÉS</p>
-            <h1>Les astres comme <em>langage commun.</em></h1>
-            <p class="intro">Ses vibrations sonores différaient de notre communication harmonique, mais ses tracés dans le sable ocre étaient universels.</p>
-            <p class="quote">« L'être en combinaison blanche émettait à travers sa visière des vibrations sonores rythmées, bien différentes de notre communication harmonique. Lorsqu'il s'accroupit pour dessiner dans la poussière rouge les astres de notre ciel et des suites logiques, nous avons aussitôt saisi son intention. En reproduisant ses symboles à côté des nôtres et en répondant à ses gestes, nous avons entamé le déchiffrage de sa langue tout en lui enseignant les premiers fondements de la nôtre. »</p>
-        </article>
+        <?php if (!$isMartian): ?>
+            <!-- Point de vue Terrien -->
+            <article class="story" id="storyTerrien">
+                <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Transmission 01 / Terre</p>
+                <p class="kicker">COMMUNIQUÉ DE L'AGENCE ORBITALE</p>
+                <h1 class="advance">Un avenir <em>plus propre.</em></h1>
+                <p class="intro advance">Notre nouvelle avancée technologique va enfin libérer de l’espace sur Terre. Grâce au programme Orbite, nos déchets les plus encombrants prennent désormais la direction de l’espace.</p>
+                <section class="messages" aria-label="Extraits du communiqué">
+                    <div class="message">
+                        <span class="number" aria-hidden="true">01</span>
+                        <p class="advance"><strong>Plus de place pour vivre.</strong> Nos décharges pourront laisser place à des espaces verts et à de nouvelles habitations.</p>
+                    </div>
+                    <div class="message">
+                        <span class="number" aria-hidden="true">02</span>
+                        <p class="advance"><strong>Un horizon sans limites.</strong> L’univers est immense. Pourquoi encombrer notre planète quand nous pouvons envoyer nos déchets ailleurs ?</p>
+                    </div>
+                </section>
+                <p class="quote advance">« En raison de la hausse continue de sa population, l’être humain doit en permanence innover pour satisfaire ses besoins. De plus, ce dernier produit un nombre immense de déchets, un nombre devenu tout bonnement ingérable depuis que notre chère espèce a dépassé les 13 milliards de représentants en l’an 2035. Face aux traités internationaux interdisant la combustion massive des débris, l’ONU décide d’adopter une toute nouvelle méthode : le largage massif d’ordures non organiques dans l’infinité de l’espace… »</p>
+            </article>
+        <?php else: ?>
+            <!-- Point de vue Martien -->
+            <article class="story" id="storyMartien">
+                <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Transmission 02 / Mars</p>
+                <p class="kicker">SIGNAL INTERCEPTÉ — TRADUCTION PARTIELLE</p>
+                <h1 class="advance">Mais... <em>qu’est-ce que c’est ?</em></h1>
+                <p class="intro advance">Depuis plusieurs cycles, d’étranges objets venus de la planète bleue traversent notre ciel. Nous pensions à des messages de paix. Ce ne sont que leurs déchets !</p>
+                <section class="messages" aria-label="Extraits de la transmission martienne">
+                    <div class="message">
+                        <span class="number" aria-hidden="true">01</span>
+                        <p class="advance"><strong>Notre ciel n’est pas une poubelle.</strong> Ces conteneurs menacent nos satellites et pourraient un jour s’écraser sur nos terres.</p>
+                    </div>
+                    <div class="message">
+                        <span class="number" aria-hidden="true">02</span>
+                        <p class="advance"><strong>Quelle drôle d’espèce.</strong> Ils appellent cela une avancée ? Ils ne font que déplacer leur problème vers un autre monde.</p>
+                    </div>
+                </section>
+                <p class="quote advance">« En l’an de grâce 213 après Grudor, premier Martien doté d’intelligence, nous commençâmes à observer de drôles d’objets flottant aux alentours de notre bien-aimée planète. Nous crûmes dans un premier temps que cet événement ne durerait pas, mais après un an (environ 687 jours terrestres), nous fûmes forcés de constater que non seulement les objets étaient toujours présents, mais qu’en plus leur fréquence ne cessait de croître !
+Nous n’apprîmes que bien plus tard que c’était l’œuvre d’une autre espèce : les Homo sapiens. »</p>
+            </article>
+        <?php endif; ?>
     </main>
 
-    <footer><span>PREMIER DIALOGUE — RÉCIT DE SCIENCE-FICTION</span><span id="footerIndex">01 / 02</span></footer>
-
-    <script src="../src/js/script.js"></script>
-    <script>
-    (function () {
-        const USER_STORAGE_KEY = 'casino_mars_user_v1';
-        let user = null;
-        try {
-            user = JSON.parse(localStorage.getItem(USER_STORAGE_KEY)) || null;
-        } catch (e) {}
-
-        const isMartian = Boolean(user && user.gender === 'marsien');
-        document.body.className = isMartian ? 'martien' : 'terrien';
-        document.title = isMartian
-            ? 'Premier Dialogue — Point de vue martien'
-            : 'Premier Dialogue — Point de vue humain';
-
-        document.getElementById('dialogueHumain').hidden = isMartian;
-        document.getElementById('dialogueMartien').hidden = !isMartian;
-        document.getElementById('footerIndex').textContent = isMartian ? '02 / 02' : '01 / 02';
-    })();
-    </script>
+    <footer>
+        <span>MISSION ORBITE — RÉCIT DE SCIENCE-FICTION</span>
+        <span><?= $isMartian ? '02 / 02' : '01 / 02' ?></span>
+    </footer>
 </body>
 </html>

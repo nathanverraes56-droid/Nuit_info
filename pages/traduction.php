@@ -1,17 +1,18 @@
+<?php
+session_start();
+$user = $_SESSION['user'] ?? null;
+$isMartian = ($user && ($user['gender'] ?? '') === 'marsien');
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#08121e">
-    <title>Rencontre sur Mars — Point de vue humain</title>
+    <title><?= $isMartian ? 'Mission Mars — Point de vue martien' : 'Mission Mars — À propos' ?></title>
     <style>
         *, *::before, *::after {
             box-sizing: border-box;
-        }
-
-        [hidden] {
-            display: none !important;
         }
 
         :root {
@@ -47,7 +48,7 @@
                 radial-gradient(circle at 18% 15%, var(--bg-glow), transparent 45%),
                 radial-gradient(circle at 82% 85%, var(--bg-glow), transparent 50%),
                 linear-gradient(var(--bg-overlay), var(--bg-overlay)),
-                url("../src/images/mars-premier-pas.png");
+                url("../src/images/traducteur.png");
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
@@ -196,6 +197,42 @@
             color: var(--text-muted);
         }
 
+        .messages {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+        }
+
+        @media (max-width: 680px) {
+            .messages {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .message {
+            padding: 1.1rem 1.2rem;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .message .number {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+        }
+
+        .message p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
         .quote {
             margin: 0;
             padding: 1.2rem 1.35rem;
@@ -222,57 +259,68 @@
         }
     </style>
 </head>
-<body class="terrien">
+<body class="<?= $isMartian ? 'martien' : 'terrien' ?>">
     <header class="topbar">
-        <a class="brand" href="../index.html"><span class="brand-icon" aria-hidden="true">◉</span> RENCONTRE SUR MARS <small> / 2148</small></a>
+        <a class="brand" href="../index.php"><span class="brand-icon" aria-hidden="true">◉</span> MISSION MARS <small> / À PROPOS</small></a>
         <div class="top-icons">
-            <a class="auth-btn" href="../index.html">← Retour</a>
-            <a class="auth-btn" href="connexion.html">Connexion</a>
-            <a class="auth-btn primary" href="inscription.html">Créer un compte</a>
+            <a class="auth-btn" href="../index.php">← Retour</a>
+            <?php if ($user): ?>
+                <span class="auth-btn" style="cursor: default;">
+                    <?= $isMartian ? '👽' : '👨‍🚀' ?> <?= htmlspecialchars($user['name']) ?>
+                </span>
+                <a class="auth-btn primary" href="deconnexion.php">Déconnexion</a>
+            <?php else: ?>
+                <a class="auth-btn" href="connexion.php">Connexion</a>
+                <a class="auth-btn primary" href="inscription.php">Créer un compte</a>
+            <?php endif; ?>
         </div>
     </header>
 
     <main class="scene">
-        <!-- Point de vue Humain -->
-        <article class="story" id="storyHumain">
-            <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Journal de bord / Point de vue Humain</p>
-            <p class="kicker">PREMIER PAS SUR LA PLANÈTE ROUGE</p>
-            <h1>Une rencontre <em>inattendue.</em></h1>
-            <p class="intro">Après avoir exploré l'entièreté de sa planète puis posé le pied sur la Lune, l'humanité tourne son regard vers Mars.</p>
-            <p class="quote">« L’humain adore l’aventure, c’est dans son ADN. Il ne peut s’empêcher de se poser des questions, d’y réfléchir, de concevoir ou de construire. C’est donc tout naturellement qu’après avoir exploré l’entièreté de sa planète, il partit en quête de découvertes dans l’immensité de l’espace. Il choisit dans un premier temps la Lune, puis, quelques décennies plus tard, c’est vers Mars que se tourna son intérêt. Alors que Rufus James pensait être le premier être vivant à poser ses pieds sur la planète Rouge, il fut stupéfait de tomber nez à nez avec une toute nouvelle forme de vie ! »</p>
-        </article>
-
-        <!-- Point de vue Martien -->
-        <article class="story" id="storyMartien" hidden>
-            <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Chronique du Cratère / Point de vue Martien</p>
-            <p class="kicker">OBSERVATION DE L'ATTERRISSAGE</p>
-            <h1>Un visiteur <em>venu du ciel.</em></h1>
-            <p class="intro">Depuis nos plaines d'ocre, nous observions depuis des millénaires les lumières bleues de la Terre jusqu'au jour où le silence du cratère fut brisé.</p>
-            <p class="quote">« Cela fait des millénaires que nous observons les lumières bleues de la Terre depuis nos plaines d'ocre. Quand cet engin métallique a brisé le silence du cratère et qu'une créature en scaphandre blanc a posé son premier pas sur notre sol, nous sommes sortis de l'ombre pour observer ce visiteur venu du ciel. »</p>
-        </article>
+        <?php if (!$isMartian): ?>
+            <!-- Point de vue Terrien -->
+            <article class="story" id="aproposTerrien">
+                <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Notre Projet / Point de vue Terrien</p>
+                <p class="kicker">ENTRE LA TERRE ET MARS</p>
+                <h1>À propos de <em>l'expérience.</em></h1>
+                <p class="intro">Une exploration interactive en deux points de vue — Terrien et Martien — pour imaginer comment l'humanité et une civilisation voisine pourraient se rencontrer, dialoguer et cohabiter dans vingt ans.</p>
+                <section class="messages" aria-label="Piliers du projet">
+                    <div class="message">
+                        <span class="number" aria-hidden="true">01</span>
+                        <p><strong>Double lecture.</strong> Chaque chapitre s'adapte à votre profil pour révéler la perception terrienne ou martienne des mêmes événements.</p>
+                    </div>
+                    <div class="message">
+                        <span class="number" aria-hidden="true">02</span>
+                        <p><strong>Le traducteur universel.</strong> Au fil des échanges, les signaux sonores et visuels convergent vers une compréhension mutuelle.</p>
+                    </div>
+                </section>
+                <p class="quote">« Comprendre l'autre commence toujours par accepter de regarder le monde depuis son horizon, qu'il soit bleu ou ocre. »</p>
+            </article>
+        <?php else: ?>
+            <!-- Point de vue Martien -->
+            <article class="story" id="aproposMartien">
+                <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Archives du Cratère / Point de vue Martien</p>
+                <p class="kicker">ENTRE MARS ET LA TERRE</p>
+                <h1>Deux mondes, <em>un même récit.</em></h1>
+                <p class="intro">Depuis l'arrivée des premiers explorateurs venus de l'astre bleu, nos chroniques consignent chaque étape de ce rapprochement inédit entre nos deux peuples.</p>
+                <section class="messages" aria-label="Piliers martiens">
+                    <div class="message">
+                        <span class="number" aria-hidden="true">01</span>
+                        <p><strong>Observer et traduire.</strong> Nos capteurs harmoniques décodent désormais les fréquences vocales et les symboles des visiteurs.</p>
+                    </div>
+                    <div class="message">
+                        <span class="number" aria-hidden="true">02</span>
+                        <p><strong>Partager nos savoirs.</strong> De leurs étranges machines à deux roues jusqu'à nos cités souterraines, chaque découverte nourrit notre alliance.</p>
+                    </div>
+                </section>
+                <p class="quote">« Ce que les Terriens nomment conquête spatiale est devenu pour nous le début d'un dialogue entre deux civilisations. »</p>
+            </article>
+        <?php endif; ?>
     </main>
 
-    <footer><span>RENCONTRE SUR MARS — RÉCIT DE SCIENCE-FICTION</span><span id="footerIndex">01 / 02</span></footer>
-
-    <script src="../src/js/script.js"></script>
-    <script>
-    (function () {
-        const USER_STORAGE_KEY = 'casino_mars_user_v1';
-        let user = null;
-        try {
-            user = JSON.parse(localStorage.getItem(USER_STORAGE_KEY)) || null;
-        } catch (e) {}
-
-        const isMartian = Boolean(user && user.gender === 'marsien');
-        document.body.className = isMartian ? 'martien' : 'terrien';
-        document.title = isMartian
-            ? 'Rencontre sur Mars — Point de vue martien'
-            : 'Rencontre sur Mars — Point de vue humain';
-
-        document.getElementById('storyHumain').hidden = isMartian;
-        document.getElementById('storyMartien').hidden = !isMartian;
-        document.getElementById('footerIndex').textContent = isMartian ? '02 / 02' : '01 / 02';
-    })();
-    </script>
+    <footer>
+        <span>MISSION MARS — EXPÉRIENCE INTERACTIVE</span>
+        <span><?= $isMartian ? '02 / 02' : '01 / 02' ?></span>
+    </footer>
 </body>
 </html>
