@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mission Vélo - Point de vue Terrien</title>
-  <link rel="stylesheet" href="../src/css/style3.css">
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -17,6 +16,7 @@
     :root {
       --bg-base: #0b1917;
       --bg-radial: rgba(45, 212, 191, 0.16);
+      --bg-overlay: rgba(11, 25, 23, 0.68);
       --panel-bg: rgba(15, 33, 30, 0.85);
       --panel-border: rgba(94, 234, 212, 0.25);
       --accent: #2dd4bf;
@@ -28,6 +28,7 @@
     body.theme-mars {
       --bg-base: #1c0c0a;
       --bg-radial: rgba(244, 63, 94, 0.18);
+      --bg-overlay: rgba(28, 12, 10, 0.68);
       --panel-bg: rgba(38, 16, 14, 0.86);
       --panel-border: rgba(251, 113, 133, 0.28);
       --accent: #fb7185;
@@ -43,7 +44,13 @@
       background-color: var(--bg-base);
       background-image:
         radial-gradient(circle at 15% 20%, var(--bg-radial), transparent 45%),
-        radial-gradient(circle at 85% 80%, var(--bg-radial), transparent 50%);
+        radial-gradient(circle at 85% 80%, var(--bg-radial), transparent 50%),
+        linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+        url("../src/images/velo.png");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
       color: var(--text-main);
       line-height: 1.65;
       display: flex;

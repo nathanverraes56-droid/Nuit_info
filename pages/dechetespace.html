@@ -17,6 +17,7 @@
         :root {
             --bg-main: #08121e;
             --bg-glow: rgba(56, 189, 248, 0.16);
+            --bg-overlay: rgba(8, 18, 30, 0.68);
             --card-bg: rgba(13, 25, 42, 0.84);
             --card-border: rgba(125, 211, 252, 0.24);
             --accent: #38bdf8;
@@ -28,6 +29,7 @@
         body.martien {
             --bg-main: #180908;
             --bg-glow: rgba(249, 115, 22, 0.18);
+            --bg-overlay: rgba(24, 9, 8, 0.68);
             --card-bg: rgba(32, 14, 12, 0.86);
             --card-border: rgba(251, 146, 60, 0.28);
             --accent: #fb923c;
@@ -43,7 +45,13 @@
             background-color: var(--bg-main);
             background-image:
                 radial-gradient(circle at 18% 15%, var(--bg-glow), transparent 45%),
-                radial-gradient(circle at 82% 85%, var(--bg-glow), transparent 50%);
+                radial-gradient(circle at 82% 85%, var(--bg-glow), transparent 50%),
+                linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+                url("../src/images/espace.png");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
             color: var(--text-main);
             display: flex;
             flex-direction: column;
