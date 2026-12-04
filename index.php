@@ -757,7 +757,7 @@ $isMartian = ($user && ($user['gender'] ?? '') === 'marsien');
   </div>
  </nav>
  <p class="note">Survolez une photo pour la mettre en évidence, puis cliquez pour ouvrir la rubrique correspondante.</p>
- <footer>Une expérience à découvrir</footer>
+ <footer>Une expérience à découvrir <a href="pages/mentionslegales.html"></footer>
 </main>
 
 <script>
